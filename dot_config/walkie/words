@@ -1,0 +1,173 @@
+# walkie word list: term: what the model writes instead, comma-separated.
+# Matching ignores case, spacing and punctuation, so "GitHub" also catches
+# "Git Hub" and "SSH" catches "S S H". A sound-alike applies everywhere, so
+# only list English words you never mean literally. When the model gets a
+# word wrong, check `walkie last` and add what it wrote.
+#
+# Left out on purpose because they're everyday words: Go, React, Arch,
+# Spark, Zen, Cursor, Opus, Mocha, Node, Neon, Cargo, Clippy, Biome, Beeper,
+# Git (it would force "Git commit"), "jason" for JSON, and "pseudo" for sudo
+# (it would turn pseudocode into sudo code).
+#
+# Hex, Handy and VoiceInk ship no default list. A few pairs here (colonel,
+# pool request, repose, lenox, a sink) come from public Talon configs'
+# words_to_replace.csv, where several people hit the same error.
+
+# Shell and dotfiles
+.zshrc: zish rc, zish are see, z shrc
+.zprofile: zish profile
+zsh: zish
+Oh My Zsh: oh my zish
+dotfiles
+chezmoi: shay mwah, shez mwah, chez moi, shay moi, shez moi, shea mwah
+sudo: sue do, sue doo
+kernel: colonel
+nmap
+SSH: ess ess aitch, ess ess h
+stdin
+stdout
+stderr
+regex: rejex, redge ex
+grep
+ripgrep
+fzf
+eza
+btop
+tmux: tee mux
+Neovim
+nvim: en vim
+LazyVim
+Yazi: yahtzee
+Ghostty: ghosty
+aerc
+khal
+zathura
+mpv
+imv
+cava: kava
+vdirsyncer
+Vesktop
+Spicetify
+Flatpak: flat pack
+AppImage
+systemd
+WirePlumber
+PipeWire
+Wayland
+Fedora
+dnf
+niri: neary, nearie
+kanata
+DMS
+DankMaterialShell
+greetd
+fcitx5
+Catppuccin: catpuccin, cat poochin, cat puccino, kappa chino, catpuccino
+
+# Machines and network
+Tailscale
+wintermute
+shodan
+localhost
+DNS
+VPN
+
+# Herdr
+Herdr: herder, hurdur
+herdr-core: herder core
+herdr-app: herder app
+
+# Languages
+TypeScript
+JavaScript
+Python
+Rust
+Kotlin
+Scala
+Lua
+Luau: lua u
+C++: c plus plus, see plus plus, cpp
+C∀: c for all, see for all
+LaTeX: lay tech, la tech
+QML
+GLSL
+HTML
+CSS
+JSON: jay son
+YAML: yamel, yammel
+TOML: tomel, tommel
+SQL: sequel
+SQLite: sequel lite, sequelite, sequel light
+PostgreSQL: postgres sequel, postgres q l
+Postgres: post gress, post grez
+WASM: wasm, wazum
+LLVM
+GDB
+CMake: see make
+Makefile
+
+# Tools and services
+GitHub
+GitLab
+gh
+CI
+CI/CD: ci cd
+PR
+pull request: pool request
+repos: repose
+npm
+pnpm
+uv
+Bun
+Vite: veet, veat
+Vitest: veetest, veet test
+tsx
+Next.js: next js
+tRPC: t rpc
+Zod
+Tailwind
+shadcn: shad cn, shad see en
+Cloudflare
+Wrangler
+Vercel: versel, vursel
+PostHog
+Docker
+Dockerfile
+Podman
+Kubernetes
+Redis
+OAuth: oh auth, o auth
+JWT
+WebSocket
+Claude
+Claude Code
+Anthropic
+OpenAI
+ChatGPT
+Codex
+LLM
+MCP
+LSP
+IDE
+VS Code
+
+# General
+API
+APIs
+CLI
+TUI
+GUI: gooey
+UI
+UX
+URL
+HTTP
+HTTPS
+CPU
+GPU
+SSD
+OS
+macOS
+Linux: lenox, lennox
+Ubuntu
+async: a sink
+UTF-8: utf eight
