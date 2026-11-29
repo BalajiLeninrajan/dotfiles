@@ -123,9 +123,10 @@ systemctl --user enable --now app-dev.lizardbyte.app.Sunshine.service
 
 Set the web UI login at `https://wintermute:47990`, then add `wintermute` in
 Moonlight (`flatpak install flathub com.moonlight_stream.Moonlight`) and
-enter the PIN it shows in the web UI's PIN tab. Sunshine can only share a
-running session, so after a reboot someone has to log in at the greeter
-first.
+enter the PIN it shows in the web UI's PIN tab. Before streaming, switch the
+local kanata to the game layer (util + G) so only wintermute's kanata remaps
+keys. Sunshine can only share a running session, so after a reboot someone
+has to log in at the greeter first.
 
 Kanata ships one layout for both platforms. `dot_config/kanata/config.kbd.tmpl` differs by OS in three places:
 
