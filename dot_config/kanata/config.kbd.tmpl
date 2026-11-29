@@ -163,6 +163,13 @@
 {{- else }}
   dictate (multi (cmd {{ .chezmoi.homeDir }}/.local/bin/walkie start) (on-release tap-vkey walkie-stop))
 {{- end }}
+{{- if eq .chezmoi.hostname "shodan" }}
+  ;; shodan's n key is failing, so right Alt types n instead. Nothing else
+  ;; uses right Alt, and the home row k still gives it.
+  ralt n
+{{- else }}
+  ralt ralt
+{{- end }}
 )
 
 (deflayer base
@@ -171,7 +178,7 @@
   tab  q    w    @er-e @er-r t    y    @ui-u @ui-i o    p    [    ]    \
   esc  @a   @s   @df-d @df-f g    @h   @jk-j @jk-k @l  @;     '   ret
   @util z    x    c    v    b    n    m    ,    .    /    rsft
-  lctl @num lalt          @spc           ralt @dictate rctl
+  lctl @num lalt          @spc           @ralt @dictate rctl
 )
 
 (deflayer num
