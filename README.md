@@ -45,7 +45,7 @@ wintermute, a Linux desktop that also hosts agents over Tailscale, matched on ho
 - The full Linux desktop config, same as any other Linux machine
 - `herdr-server.service` starts the herdr-core server at boot, so herdr-app and `ssh wintermute hc connect` always have a core to attach to. Other machines skip it, since herdr-app and `hc` start the core on demand
 - It's a dev box with no chat, mail, or calendar accounts. `niri-startup` exits without opening discordo, aerc, iamb, or ikhal, and the vdirsyncer and khal-notify timers are skipped
-- `wayvnc.service` shares the desktop over VNC on the Tailscale address only, for browser logins
+- Sunshine streams the desktop to Moonlight on the Tailscale address only
 
 The prompt is the `simple` theme everywhere. In an ssh session it also puts the
 hostname on the right, so a remote shell is obvious and, on student.cs, so is
@@ -104,19 +104,29 @@ login. The unit only runs `herdr-core server start`, which is a no-op when the
 core is already up; herdr-core keeps the server in its own `hc-serve-*` unit,
 so `hc server restart` and `hc update` work the same as anywhere else.
 
-For a browser (OAuth logins and the like), wayvnc shares the niri session on
-the Tailscale address. It has no VNC password, since only tailnet peers can
-reach it. `~/.config/wayvnc/config` hardcodes that address, so update it if
-the node is ever re-added to the tailnet.
+To use wintermute's desktop from another machine, Sunshine streams the niri
+session to Moonlight. It sends input through `/dev/uinput`, so Super shortcuts
+and the mouse behave like local hardware, which VNC never managed.
+`~/.config/sunshine/sunshine.conf` binds the Tailscale address, so update it
+if the node is ever re-added to the tailnet.
+
+Fedora's Mesa leaves out H.264 and HEVC encoding, so swap in RPM Fusion's
+build or Sunshine falls back to software encoding:
 
 ```sh
-sudo dnf install -y wayvnc
-systemctl --user enable --now wayvnc.service
+sudo dnf copr enable lizardbyte/stable
+sudo dnf install "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"
+sudo dnf swap mesa-va-drivers mesa-va-drivers-freeworld
+sudo dnf install Sunshine
+systemctl --user enable --now app-dev.lizardbyte.app.Sunshine.service
 ```
 
-Then connect from another machine with any VNC client to `wintermute:5900`.
-wayvnc can only share a running session, so after a reboot someone has to log
-in at the greeter first.
+Set the web UI login at `https://wintermute:47990`, then add `wintermute` in
+Moonlight (`flatpak install flathub com.moonlight_stream.Moonlight`) and
+enter the PIN it shows in the web UI's PIN tab. Before streaming, switch the
+local kanata to the game layer (util + G) so only wintermute's kanata remaps
+keys. Sunshine can only share a running session, so after a reboot someone
+has to log in at the greeter first.
 
 Kanata ships one layout for both platforms. `dot_config/kanata/config.kbd.tmpl` differs by OS in three places:
 
