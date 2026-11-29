@@ -701,6 +701,13 @@ export function resumeScript(rec, engine) {
     `  if command -v systemctl >/dev/null 2>&1 && systemctl --user -q is-enabled dms.service 2>/dev/null; then`,
     `    timeout 120 sh -c 'until systemctl --user -q is-active dms.service; do sleep 1; done'`,
     `  fi`,
+    // A shell that started before the login has no display in its environment,
+    // so the agent can't read the clipboard (no pasted images). The compositor
+    // puts its display into systemd's user environment at login: take it from there.
+    `  if [ -z "$WAYLAND_DISPLAY" ] && [ -z "$DISPLAY" ] && command -v systemctl >/dev/null 2>&1; then`,
+    `    for __revive_kv in $(systemctl --user show-environment 2>/dev/null | grep -E '^(WAYLAND_DISPLAY|DISPLAY|XAUTHORITY|NIRI_SOCKET)=[^ ]*$'); do export "$__revive_kv"; done`,
+    `    unset __revive_kv`,
+    `  fi`,
     `  printf '\\033[2m%s\\033[0m\\n' ${shQuote(note)}`,
     `  __revive_t=$SECONDS`,
     `  ${line}`,
