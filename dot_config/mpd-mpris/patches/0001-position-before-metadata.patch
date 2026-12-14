@@ -1,0 +1,54 @@
+Set Position before Metadata on a track change, so clients that re-read
+Position when the track changes don't get the previous track's position.
+Upstream: natsukagami/mpd-mpris issue #88, PR #84.
+
+diff --git a/player.go b/player.go
+index 998e2a0..15d1ab3 100644
+--- a/player.go
++++ b/player.go
+@@ -104,7 +104,9 @@ func (s *Status) updateSeek(p *Player) {
+ 	defer s.mu.Unlock()
+ 	if s.PlaybackStatus == PlaybackStatusPlaying {
+ 		s.Seek += time.Second
+-		go p.setProp("org.mpris.MediaPlayer2.Player", "Position", dbus.MakeVariant(UsFromDuration(s.Seek)))
++		// Synchronous, under the lock: a deferred write could land after a
++		// track change and put back the previous track's position.
++		p.setProp("org.mpris.MediaPlayer2.Player", "Position", dbus.MakeVariant(UsFromDuration(s.Seek)))
+ 	}
+ }
+ 
+@@ -170,6 +172,19 @@ func (s *Status) Update(p *Player) *dbus.Error {
+ 		go p.setProp("org.mpris.MediaPlayer2.Player", "Shuffle", dbus.MakeVariant(status.Random))
+ 	}
+ 
++	// Position: update the stored value synchronously, before the Metadata
++	// change goes out. On a track change, clients such as Quickshell re-read
++	// Position as soon as they see the new Metadata; updating it in a goroutine
++	// (or only through Seeked) let them read the previous track's position.
++	if s.Seek != status.Seek {
++		jumped := absDuration(s.Seek-status.Seek) > seekTriggerMinimum
++		s.Seek = status.Seek
++		p.setProp("org.mpris.MediaPlayer2.Player", "Position", dbus.MakeVariant(UsFromDuration(status.Seek)))
++		if jumped {
++			go p.Seeked(UsFromDuration(status.Seek))
++		}
++	}
++
+ 	// Current song metadata
+ 	song, err := p.mpd.CurrentSong()
+ 	if err != nil {
+@@ -187,14 +202,6 @@ func (s *Status) Update(p *Player) *dbus.Error {
+ 		go p.setProp("org.mpris.MediaPlayer2.Player", "Volume", dbus.MakeVariant(newVolume))
+ 	}
+ 
+-	if s.Seek != status.Seek {
+-		if absDuration(s.Seek-status.Seek) > seekTriggerMinimum {
+-			go p.Seeked(UsFromDuration(status.Seek))
+-		} else {
+-			go p.setProp("org.mpris.MediaPlayer2.Player", "Position", dbus.MakeVariant(UsFromDuration(status.Seek)))
+-		}
+-		s.Seek = status.Seek
+-	}
+ 	if s.Seekable != status.Seekable {
+ 		s.Seekable = status.Seekable
+ 		go p.setProp("org.mpris.MediaPlayer2.Player", "CanSeek", dbus.MakeVariant(status.Seekable))

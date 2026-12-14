@@ -1,0 +1,22 @@
+#!/bin/sh
+# Builds mpd-mpris from a pinned upstream tag with the patches beside this
+# script, into ~/go/bin/mpd-mpris (what mpd-mpris.service runs). Upstream's
+# release reports the previous track's position after a natural track change.
+set -eu
+
+version=v0.4.4
+patches="$(dirname "$(readlink -f "$0")")/patches"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$version" https://github.com/natsukagami/mpd-mpris "$work/src"
+for p in "$patches"/*.patch; do
+    git -C "$work/src" apply "$p"
+    echo "applied $(basename "$p")"
+done
+mkdir -p "$HOME/go/bin"
+(cd "$work/src" && go build -trimpath -o "$HOME/go/bin/mpd-mpris" ./cmd/mpd-mpris)
+echo "built $HOME/go/bin/mpd-mpris ($version + patches)"
+if systemctl --user is-active --quiet mpd-mpris.service; then
+    systemctl --user restart mpd-mpris.service
+fi

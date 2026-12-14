@@ -1,0 +1,14 @@
+[Unit]
+Description=MPRIS bridge for MPD, so media keys and DMS control rmpc playback
+# Binary built by ~/.config/mpd-mpris/build (upstream v0.4.4 plus local patches).
+After=mpd.service graphical-session.target
+Wants=mpd.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/go/bin/mpd-mpris -host 127.0.0.1 -no-instance
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

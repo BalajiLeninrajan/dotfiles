@@ -45,6 +45,9 @@ Library
 .m17n.d
 .config/kanata
 .config/libinput
+.config/mpd
+.config/mpd-mpris
+.config/rmpc
 .config/niri
 .config/qt5ct
 .config/qt6ct
@@ -65,6 +68,9 @@ Library
 .config/systemd
 .config/niri
 .config/dms
+.config/mpd
+.config/mpd-mpris
+.config/rmpc
 .config/dankcal
 .config/dsearch
 .config/walkie

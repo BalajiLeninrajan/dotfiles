@@ -1,0 +1,18 @@
+Stop the 1s Position ticker at the track's length while mpd hasn't
+advanced yet. From upstream PR #84.
+
+diff --git a/player.go b/player.go
+index 15d1ab3..6250101 100644
+--- a/player.go
++++ b/player.go
+@@ -104,6 +104,10 @@ func (s *Status) updateSeek(p *Player) {
+ 	defer s.mu.Unlock()
+ 	if s.PlaybackStatus == PlaybackStatusPlaying {
+ 		s.Seek += time.Second
++		// Don't tick past the track's end while waiting for mpd to advance.
++		if s.CurrentSong.Duration > 0 && s.Seek > s.CurrentSong.Duration {
++			s.Seek = s.CurrentSong.Duration
++		}
+ 		// Synchronous, under the lock: a deferred write could land after a
+ 		// track change and put back the previous track's position.
+ 		p.setProp("org.mpris.MediaPlayer2.Player", "Position", dbus.MakeVariant(UsFromDuration(s.Seek)))
