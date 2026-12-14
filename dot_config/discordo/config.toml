@@ -18,6 +18,11 @@ visible = false
 [composer]
 vim_mode = true
 
+# Like Vencord's FakeNitro: suggest every server's emojis and send the ones I
+# can't use as links to their images.
+[fake_nitro]
+emojis = true
+
 # Up in an empty composer no longer edits the last message.
 [keybinds.composer]
 edit_last = ""
