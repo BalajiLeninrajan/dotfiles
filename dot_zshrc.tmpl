@@ -175,6 +175,23 @@ unset LS_COLORS
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
 
+{{ if $desktopLinux -}}
+# herdr-core starts at boot and restores its terminals before niri runs, so
+# their shells have no display and nothing in them can read the clipboard.
+# Before each command, take the display from systemd's user environment
+# (niri puts it there at login), and stop checking once there is one.
+if [ -n "$HC_TERMINAL_ID" ] && [ -z "$SSH_CONNECTION" ] && [ -z "$WAYLAND_DISPLAY" ]; then
+  __display_import() {
+    local kv
+    for kv in ${(f)"$(systemctl --user show-environment 2>/dev/null)"}; do
+      case "$kv" in WAYLAND_DISPLAY=*|DISPLAY=*|XAUTHORITY=*|NIRI_SOCKET=*) export "$kv" ;; esac
+    done
+    [ -n "$WAYLAND_DISPLAY" ] && { add-zsh-hook -d preexec __display_import; unfunction __display_import; }
+  }
+  autoload -Uz add-zsh-hook && add-zsh-hook preexec __display_import
+fi
+
+{{ end -}}
 {{ if not $student -}}
 # >>> herdr-revive >>>
 # Resume the coding agent a herdr terminal lost to a restart or reboot.
