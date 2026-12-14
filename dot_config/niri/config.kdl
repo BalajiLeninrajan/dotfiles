@@ -294,6 +294,7 @@ binds {
     Mod+Return hotkey-overlay-title="Open Herdr" { spawn-sh "~/.local/bin/herdr-app"; }
     Mod+E hotkey-overlay-title="File Manager" { spawn-sh "~/.local/bin/term-app yazi"; }
     Mod+B hotkey-overlay-title="Browser" { spawn "flatpak" "run" "app.zen_browser.zen"; }
+    Mod+Shift+P repeat=false hotkey-overlay-title="Toggle Display Mirroring" { spawn-sh "~/.local/bin/mirror-display"; }
 
     // Power button locks on AC and suspends on battery. Binding it replaces
     // niri's built-in suspend; DMS still locks before suspending.

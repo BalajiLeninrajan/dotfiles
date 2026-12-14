@@ -1,0 +1,17 @@
+#!/bin/sh
+# Mirror the laptop screen onto the external monitor, or stop mirroring.
+#
+# niri has no built-in output mirroring, so this shows eDP-1 in a wl-mirror
+# window fullscreened on the first other output.
+
+if pkill -x wl-mirror; then
+    exit 0
+fi
+
+ext=$(niri msg -j outputs | jq -r 'first(keys[] | select(. != "eDP-1")) // empty')
+if [ -z "$ext" ]; then
+    notify-send "Mirror display" "No external monitor connected"
+    exit 1
+fi
+
+exec wl-mirror --fullscreen-output "$ext" eDP-1
