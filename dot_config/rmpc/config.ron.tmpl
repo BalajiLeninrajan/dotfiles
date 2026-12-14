@@ -39,9 +39,13 @@
         vertical_align: Center,
         horizontal_align: Left,
     ),
+    // clear drops rmpc's built-in keys, so this list is the whole keymap.
+    // Without it the default q (quit) and tab keys 5-7 come back.
     keybinds: (
+        clear: true,
         global: {
-            "q":          Quit,
+            // Q quits, not q, so a stray keypress can't close the window.
+            "Q":          Quit,
             "?":          ShowHelp,
             ":":          CommandMode,
             "oI":         ShowCurrentSongInfo,

@@ -25,6 +25,10 @@ longdateformat = %Y-%m-%d
 datetimeformat = %Y-%m-%d %H:%M
 longdatetimeformat = %Y-%m-%d %H:%M
 
+# Q quits, not q, so a stray keypress can't close the ikhal window.
+[keybindings]
+quit = Q
+
 [view]
 # Time and title only. The description, like the course name on Portal
 # events, shows when an event is selected.

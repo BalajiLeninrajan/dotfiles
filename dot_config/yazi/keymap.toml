@@ -1,0 +1,6 @@
+# q no longer quits, so a stray keypress can't close the yazi window. Q still
+# quits, and niri can close the window.
+[mgr]
+prepend_keymap = [
+	{ on = "q", run = "noop", desc = "Nothing (Q quits)" },
+]
