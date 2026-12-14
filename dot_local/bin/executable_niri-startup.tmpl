@@ -9,8 +9,9 @@ exit 0
 #   discordo | aerc
 #   iamb     | ikhal
 #
-# New windows open in a column right of the focused one, so each second app
-# spawns as its own column, then moves left into the column before it.
+# All four apps start at once. Once every window exists, the layout happens in
+# one burst of niri calls that name each window by id, so clicking around while
+# the apps load can't put a window in the wrong column.
 
 term_app="$HOME/.local/bin/term-app"
 
@@ -29,14 +30,11 @@ wait_for() {
     return 1
 }
 
-column() {
-    "$term_app" "$1" &
-    top=$(wait_for "$1") || return
-    "$term_app" "$2" &
-    bottom=$(wait_for "$2") || return
-    niri msg action consume-or-expel-window-left --id "$bottom"
-    niri msg action focus-window --id "$top"
-    niri msg action set-column-display tabbed
+# Move window $1 to workspace 1 as column $2. The window ends up focused.
+place() {
+    niri msg action move-window-to-workspace --window-id "$1" --focus false 1
+    niri msg action focus-window --id "$1"
+    niri msg action move-column-to-index "$2"
 }
 
 # Let DMS finish loading first. It compiles its UI on one core for 12s or
@@ -47,7 +45,22 @@ if systemctl --user -q is-enabled dms.service 2>/dev/null; then
 fi
 
 niri msg action focus-workspace 1
-column discordo iamb
-column aerc ikhal
-niri msg action focus-column-first
+for app in discordo iamb aerc ikhal; do
+    "$term_app" "$app" &
+done
+discordo=$(wait_for discordo) || exit 1
+iamb=$(wait_for iamb) || exit 1
+aerc=$(wait_for aerc) || exit 1
+ikhal=$(wait_for ikhal) || exit 1
+
+place "$discordo" 1
+place "$iamb" 2
+niri msg action consume-or-expel-window-left --id "$iamb"
+place "$aerc" 2
+place "$ikhal" 3
+niri msg action consume-or-expel-window-left --id "$ikhal"
+niri msg action focus-window --id "$aerc"
+niri msg action set-column-display tabbed
+niri msg action focus-window --id "$discordo"
+niri msg action set-column-display tabbed
 {{ end -}}
