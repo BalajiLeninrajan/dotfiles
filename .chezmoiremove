@@ -6,3 +6,6 @@
 
 # Removed with Zellij.
 .config/zellij
+
+# Removed with the Revive Herdr mod; hc resumes agents over OSC 7577.
+.config/herdr-app/mods/revive
