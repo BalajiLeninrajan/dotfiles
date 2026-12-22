@@ -3,9 +3,24 @@
 # usage: osd volume <3%+|3%-> | mute | mic | brightness <5%+|5%->
 
 # Repeated presses replace the same popup.
+# usage: show <name> <markup>
 show() {
-    notify-send -a osd -t 1200 -h "string:x-canonical-private-synchronous:$1" \
-        ${3:+-h "int:value:$3"} "$2"
+    notify-send -a osd -t 1200 -h "string:x-canonical-private-synchronous:$1" osd "$2"
+}
+
+# mako can only draw progress as a slab behind the text, so draw a bar here.
+# usage: level <name> <icon> <percent> [color]
+level() {
+    show "$1" "$(awk -v icon="$2" -v pct="$3" -v color="${4:-#cba6f7}" 'BEGIN {
+        cells = 20
+        half = int(pct * cells * 2 / 100 + 0.5)
+        if (half > cells * 2) half = cells * 2
+        for (i = 0; i < int(half / 2); i++) on = on "━"
+        if (half % 2) { on = on "╸"; i++ }
+        for (; i < cells; i++) off = off "━"
+        printf "<span color=\"%s\">%s</span>  <span color=\"%s\">%s</span><span color=\"#45475a\">%s</span>  %3d%%",
+            color, icon, color, on, off, pct
+    }')"
 }
 
 show_volume() {
@@ -13,8 +28,8 @@ show_volume() {
     out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@) || exit 1
     pct=$(echo "$out" | awk '{ printf "%.0f", $2 * 100 }')
     case $out in
-    *MUTED*) show volume "󰖁  Muted" 0 ;;
-    *) show volume "󰕾  $pct%" "$pct" ;;
+    *MUTED*) level volume "󰖁" "$pct" "#6c7086" ;;
+    *) level volume "󰕾" "$pct" ;;
     esac
 }
 
@@ -41,7 +56,7 @@ brightness)
     [ -n "$dev" ] || exit 1
     # name,class,current,percent,max
     pct=$(brightnessctl -m -d "$dev" set "${2:?}" | cut -d, -f4 | tr -d %)
-    show brightness "󰃠  $pct%" "$pct"
+    level brightness "󰃠" "$pct"
     ;;
 *) exit 2 ;;
 esac

@@ -75,24 +75,46 @@ on-notify=exec ~/.local/bin/unread add beeper
 [app-name=osd]
 anchor=bottom-center
 outer-margin=0,0,48
-width=240
-padding=10,16
+width=330
+padding=12,18
 text-alignment=center
 font=JetBrainsMono Nerd Font 12
-format=%s
+format=%b
 border-color=#45475a
-progress-color=over #585b70
+border-radius=14
 history=0
 
-# Dictation state, sent by walkie.
+# Dictation, sent by walkie. It only sends plain text, so match that to give each
+# state an icon. What's left is the transcript and "Cancelled".
 [app-name=walkie]
 anchor=bottom-center
 outer-margin=0,0,48
-width=260
+width=330
+padding=12,18
 text-alignment=center
 format=%s
-border-color=#cba6f7
+border-color=#45475a
+border-radius=14
 history=0
+
+[app-name=walkie summary="● Recording"]
+width=190
+format=<span color="#f38ba8">󰍬</span>  Recording
+
+[app-name=walkie summary~="^● Recording .locked"]
+width=330
+format=<span color="#f38ba8">󰌾</span>  Recording <span color="#a6adc8">· press again to finish</span>
+
+[app-name=walkie summary="… Transcribing"]
+width=190
+format=<span color="#cba6f7">󰦨</span>  Transcribing
+
+[app-name=walkie summary="(no speech)"]
+width=190
+format=<span color="#a6adc8">󰍭  No speech</span>
+
+[app-name=walkie summary~="^walkie: "]
+border-color=#f38ba8
 
 [mode=do-not-disturb]
 invisible=1
