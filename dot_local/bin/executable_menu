@@ -27,7 +27,7 @@ case ${1:-} in
 clipboard)
     # The tab hides cliphist's id column but keeps it in the chosen line.
     choice=$("$HOME/.local/bin/clip-list" |
-        pick '󰅇' --with-nth 2 --width 56 --lines 7 --line-height 80) || exit 0
+        pick '󰅇' --with-nth 2 --width 56 --lines 5 --line-height 80) || exit 0
     [ -n "$choice" ] || exit 0
     printf '%s' "$choice" | cliphist decode | wl-copy
     ;;
