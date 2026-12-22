@@ -5,6 +5,8 @@ spawn-at-startup "sh" "/etc/greetd/gtkgreet-run"
 
 environment {
     GTK_THEME "Adwaita:dark"
+    // Enlarges gtkgreet's fixed 32pt clock. See gtkgreet.css.
+    GDK_DPI_SCALE "2.5"
     GTK_USE_PORTAL "0"
     GDK_DEBUG "no-portals"
     NO_AT_BRIDGE "1"

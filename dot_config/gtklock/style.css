@@ -1,60 +1,113 @@
 /* The lock screen and the login screen. ~/.config/greetd/install copies this
    file to /etc/greetd for gtkgreet, so the two always match. The names differ:
-   gtklock has #clock-label, gtkgreet has #clock. */
+   gtklock has #clock-label and #body-grid, gtkgreet has #clock and #body.
+   Sizes are px only. gtkgreet fixes its clock at 32pt, so its niri config scales
+   pt by 2.5 to reach the 107px used here, and anything else in pt would grow too. */
 @define-color crust    #11111b;
-@define-color base     #1e1e2e;
 @define-color surface0 #313244;
 @define-color surface1 #45475a;
 @define-color subtext0 #a6adc8;
+@define-color subtext1 #bac2de;
 @define-color text     #cdd6f4;
 @define-color mauve    #cba6f7;
+@define-color lavender #b4befe;
 @define-color red      #f38ba8;
 
-* { font-family: "Adwaita Sans"; }
-
-window {
-    background: @base url("background.png") center / cover no-repeat;
-    color: @text;
+* {
+    font-family: "Adwaita Sans";
+    font-size: 15px;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
 }
 
-#clock-label, #clock { font-weight: 700; color: @text; }
-window #clock-label, window.focused:not(.hidden) #clock-label { font-size: 32pt; }
-window #date-label, window.focused:not(.hidden) #date-label { font-size: 11pt; color: @text; }
-#info-box { margin-bottom: 14px; }
-#body { margin-top: 14px; }
+/* Crust over the wallpaper, so text reads on any picture. */
+window {
+    background-color: @crust;
+    background-image: linear-gradient(alpha(@crust, 0.35), alpha(@crust, 0.35)), url("background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
-label { color: @text; }
+#clock, window #clock-label, window.focused:not(.hidden) #clock-label {
+    font-size: 107px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: @text;
+}
+window #date-label, window.focused:not(.hidden) #date-label {
+    font-size: 20px;
+    font-weight: 500;
+    color: @subtext1;
+}
+#info-box { margin-bottom: 26px; }
+#body { margin-top: 26px; }
 
+/* The label and the entry are two widgets 5px apart, drawn as one field. */
+#input-label, #body > box > box:first-child > label {
+    background: @surface0;
+    border-radius: 12px 0 0 12px;
+    min-width: 76px;
+    padding: 0 6px 0 18px;
+    color: @subtext0;
+}
 entry {
     background: @surface0;
     border: none;
-    border-radius: 8px;
-    box-shadow: none;
+    border-radius: 0 12px 12px 0;
+    box-shadow: -5px 0 0 @surface0;
     outline: none;
-    padding: 6px 12px;
+    min-height: 48px;
+    padding: 0 16px 0 8px;
+    font-size: 16px;
     color: @text;
     caret-color: @mauve;
 }
 entry selection { background: @mauve; color: @crust; }
 entry image { color: @subtext0; }
+entry image:hover { color: @text; }
+
+/* The session picker in gtkgreet, as wide as the field above it. */
+combobox { margin-top: 5px; min-width: 489px; }
+combobox entry {
+    border-radius: 12px 0 0 12px;
+    box-shadow: none;
+    min-height: 40px;
+    padding-left: 18px;
+    font-size: 15px;
+    color: @subtext0;
+}
+combobox button.combo {
+    background: @surface0;
+    border-radius: 0 12px 12px 0;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 14px;
+}
+combobox arrow { color: @subtext0; }
 
 button {
     background: @surface0;
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     box-shadow: none;
     outline: none;
-    text-shadow: none;
-    padding: 6px 16px;
+    min-height: 40px;
+    margin-top: 9px;
+    padding: 0 22px;
 }
-button label { color: @text; }
-button:hover { background: @surface1; }
+button label { font-weight: 600; color: @text; }
+button:hover, button:focus { background: @surface1; }
 button.suggested-action { background: @mauve; }
-button.suggested-action label { color: @crust; font-weight: 700; }
+button.suggested-action label { color: @crust; }
+button.suggested-action:hover, button.suggested-action:focus { background: @lavender; }
 
-/* The session picker in gtkgreet. */
-combobox entry { border-radius: 8px 0 0 8px; color: @subtext0; }
-combobox button { border-radius: 0 8px 8px 0; padding: 6px 10px; }
-combobox arrow { color: @subtext0; }
-
-#error-label, #warning-label { color: @red; }
+#error-label, #warning-label { margin: 9px 10px 0 0; font-weight: 500; color: @red; }
+/* gtkgreet hardcodes its error to pure red. On crust it's at least readable. */
+#body > box > box:last-child > label {
+    background: @crust;
+    border-radius: 12px;
+    margin-top: 9px;
+    padding: 0 16px;
+    font-weight: 500;
+}
