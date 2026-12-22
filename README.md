@@ -232,7 +232,7 @@ they're on screen. Walker and Elephant come from
 
 ```sh
 sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
-sudo dnf install walker elephant elephant-{desktopapplications,clipboard,calc,symbols,menus} \
+sudo dnf install walker elephant elephant-{desktopapplications,clipboard,calc,symbols,unicode,menus} \
   qalculate waybar mako swaylock swayidle swaybg mate-polkit brightnessctl playerctl grim slurp swappy wtype wl-clipboard
 chezmoi apply
 ```
@@ -262,7 +262,7 @@ command and leaves the units alone.
 
 | Key | Opens |
 |---|---|
-| `Mod+D` | Apps. Type `:` first for emoji, `\` for Greek and math by LaTeX name, `.` for the clipboard, `=` for sums |
+| `Mod+D` | Apps. Type `:` first for emoji, `\` for any Unicode character by name, `.` for the clipboard, `=` for sums |
 | `Mod+V` | Clipboard history |
 | `Mod+A` | Calculator |
 | `Mod+Semicolon` | Emoji and symbols |
