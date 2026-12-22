@@ -109,8 +109,8 @@ fi
 {{ if $desktopLinux -}}
 alias open="gio open"
 
-# UW campus VPN. DMS can't answer the Duo prompt for AnyConnect, so log in
-# here and hand the cookie to NetworkManager. DMS then shows the tunnel and
+# UW campus VPN. NetworkManager can't answer the Duo prompt for AnyConnect, so
+# log in here and hand it the cookie. GNOME Settings then shows the tunnel and
 # can disconnect it. Answer the second password with push, sms or a code.
 uwvpn() {
     local COOKIE HOST FINGERPRINT CONNECT_URL RESOLVE

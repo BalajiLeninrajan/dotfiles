@@ -4,7 +4,7 @@
 
 // niri ignores XCURSOR_THEME from the environment, so the theme dms-greeter
 // exports from settings.json never reaches it. Set it in the config instead.
-// Keep in sync with ~/.config/niri/dms/cursor.kdl.
+// Keep in sync with the cursor block in ~/.config/niri/config.kdl.
 cursor {
     xcursor-theme "Bibata-Modern-Ice"
     xcursor-size 24

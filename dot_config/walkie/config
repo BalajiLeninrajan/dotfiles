@@ -1,2 +1,2 @@
-# The DMS pill shows dictation state; errors still notify.
-NOTIFY=0
+# mako shows dictation state at the bottom of the screen, see its config.
+NOTIFY=1

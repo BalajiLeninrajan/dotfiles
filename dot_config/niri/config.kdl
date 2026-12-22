@@ -96,8 +96,10 @@ input {
 // Find more information on the wiki:
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Layout
 layout {
-    // Set gaps around windows in logical pixels.
+    // Transparent, so the wallpaper in the backdrop shows through.
     background-color "transparent"
+    // Set gaps around windows in logical pixels.
+    gaps 4
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
     //   or right edge of the screen.
@@ -133,29 +135,48 @@ layout {
     //
     // Alternatively, you can override it with a window rule called
     // `draw-border-with-background`.
+    // Colors here and below are Catppuccin Mocha: mauve, overlay0, red.
+    focus-ring {
+        width 2
+        active-color   "#cba6f7"
+        inactive-color "#6c7086"
+        urgent-color   "#f38ba8"
+    }
     border {
         off
-        width 4
-        active-color   "#707070"      // Neutral gray
-        inactive-color "#d0d0d0"      // Light gray
-        urgent-color   "#cc4444"      // Softer red
     }
     shadow {
         softness 30
         spread 5
         offset x=0 y=5
-        color "#0007"
+        color "#00000070"
     }
     struts {
     }
     tab-indicator {
         place-within-column
         length total-proportion=1.0
+        active-color   "#cba6f7"
+        inactive-color "#6c7086"
+        urgent-color   "#f38ba8"
+    }
+    insert-hint {
+        color "#cba6f780"
     }
 }
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 24
+}
+// swaybg's surface. In the backdrop it stays put when workspaces scroll.
 layer-rule {
-    match namespace="^quickshell$"
+    match namespace="^wallpaper$"
     place-within-backdrop true
+}
+// Keep mako's popups out of screen shares.
+layer-rule {
+    match namespace="^notifications$"
+    block-out-from "screencast"
 }
 overview {
     workspace-shadow {
@@ -166,7 +187,8 @@ overview {
 // Note that running niri as a session supports xdg-desktop-autostart,
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
-// This line starts waybar, a commonly used bar for Wayland compositors.
+// The bar, notifications, wallpaper and the rest are systemd user units, see
+// run_after_zz-desktop-units.sh.tmpl.
 environment {
   XDG_CURRENT_DESKTOP "niri"
 }
@@ -243,6 +265,8 @@ window-rule {
     match app-id=r#"^blueman-manager$"#
     match app-id=r#"^org\.gnome\.Nautilus$"#
     match app-id=r#"^xdg-desktop-portal$"#
+    match app-id=r#"^com\.mitchellh\.ghostty\.nvim$"# // the notepad on Mod+Shift+N
+    match app-id="swappy"
     open-floating true
 }
 window-rule {
@@ -269,6 +293,11 @@ debug {
 
 // Override to disable super+tab
 recent-windows {
+    highlight {
+        active-color "#55307f"
+        urgent-color "#f38ba8"
+        corner-radius 5
+    }
     binds {
         Alt+Tab         { next-window scope="output"; }
         Alt+Shift+Tab   { previous-window scope="output"; }
@@ -277,36 +306,13 @@ recent-windows {
     }
 }
 
-// Binds that bring this closer to the Paneru setup on macOS.
-// These live here rather than in dms/binds.kdl because DMS rewrites that file.
-// Anything listed here must NOT also appear there: niri accepts the same key in
-// two included files without complaint and picks a winner arbitrarily.
-binds {
-    Mod+Space { toggle-window-floating; }
-    Mod+Shift+Space { switch-focus-between-floating-and-tiling; }
-
-    Mod+I { focus-workspace-down; }
-    Mod+O { focus-workspace-up; }
-    Mod+Shift+I { move-column-to-workspace-down; }
-    Mod+Shift+O { move-column-to-workspace-up; }
-
-    Mod+Ctrl+I { move-workspace-down; }
-    Mod+Ctrl+O { move-workspace-up; }
-
-    Mod+Return hotkey-overlay-title="Open Herdr" { spawn-sh "~/.local/bin/herdr-app"; }
-    Mod+E hotkey-overlay-title="File Manager" { spawn-sh "~/.local/bin/term-app yazi"; }
-    Mod+B hotkey-overlay-title="Browser" { spawn "flatpak" "run" "app.zen_browser.zen"; }
-    Mod+Shift+P repeat=false hotkey-overlay-title="Toggle Display Mirroring" { spawn-sh "~/.local/bin/mirror-display"; }
-
-    // Power button locks on AC and suspends on battery. Binding it replaces
-    // niri's built-in suspend; DMS still locks before suspending.
-    XF86PowerOff allow-when-locked=true { spawn-sh "if [ \"$(cat /sys/class/power_supply/ADP1/online)\" = 1 ]; then dms ipc call lock lock; else systemctl suspend; fi"; }
+// Applies to every window, so it goes after the per-app rules above.
+window-rule {
+    geometry-corner-radius 5
+    clip-to-geometry true
+    tiled-state true
+    draw-border-with-background false
 }
 
-// Include dms files
-include optional=true "dms/colors.kdl"
-include optional=true "dms/layout.kdl"
-include optional=true "dms/alttab.kdl"
-include optional=true "dms/binds.kdl"
-include optional=true "dms/outputs.kdl"
-include optional=true "dms/cursor.kdl"
+include "binds.kdl"
+include "outputs.kdl"

@@ -1,0 +1,16 @@
+[Unit]
+Description=Lock before sleep, and blank the screen while locked
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/swayidle -w \
+    before-sleep 'swaylock -f' \
+    lock 'swaylock -f' \
+    timeout 30 'pgrep -x swaylock >/dev/null && niri msg action power-off-monitors'
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=niri.service

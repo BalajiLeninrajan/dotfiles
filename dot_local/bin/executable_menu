@@ -1,0 +1,127 @@
+#!/bin/sh
+# Pop-up menus, all drawn by fuzzel.
+# usage: menu clipboard|emoji|calc|power|notifications|wallpaper|workspace|...
+
+# Pressing a menu's key while one is open closes it.
+case ${1:-} in
+dnd | dnd-status | power-button | notes) ;;
+*) pkill -x fuzzel && exit 0 ;;
+esac
+
+pick() {
+    prompt=$1
+    shift
+    fuzzel --dmenu --prompt "$prompt  " --placeholder '' "$@"
+}
+
+# True when a wall adapter is plugged in, whatever this kernel calls it.
+on_ac() {
+    for supply in /sys/class/power_supply/*; do
+        [ "$(cat "$supply/type" 2>/dev/null)" = Mains ] &&
+            [ "$(cat "$supply/online" 2>/dev/null)" = 1 ] && return 0
+    done
+    return 1
+}
+
+case ${1:-} in
+clipboard)
+    # The tab hides cliphist's id column but keeps it in the chosen line.
+    choice=$(cliphist list | pick '󰅇' --with-nth 2 --width 56 --lines 12) || exit 0
+    printf '%s' "$choice" | cliphist decode | wl-copy
+    ;;
+
+emoji)
+    list="${XDG_CACHE_HOME:-$HOME/.cache}/menu-emoji.txt"
+    [ -s "$list" ] || "$HOME/.local/bin/emoji-list" >"$list" || exit 1
+    choice=$(pick '󰇲' --width 50 <"$list") || exit 0
+    char=${choice%% *}
+    printf '%s' "$char" | wl-copy
+    command -v wtype >/dev/null && wtype "$char"
+    ;;
+
+calc)
+    # Copies each answer and shows it above the prompt. Escape closes.
+    message=
+    while :; do
+        input=$(fuzzel --dmenu --prompt-only '󰃬  ' --width 36 --placeholder 'Type a sum' \
+            ${message:+--mesg "$message"}) || exit 0
+        if answer=$(timeout 2 "$HOME/.local/bin/calc" "$input" 2>/dev/null); then
+            printf '%s' "$answer" | wl-copy
+            message="$input = $answer (copied)"
+        else
+            message="Can't work out $input"
+        fi
+    done
+    ;;
+
+power)
+    choice=$(printf '%s\n' '󰌾  Lock' '󰒲  Suspend' '󰍃  Log out' \
+        '󰜉  Restart' '󰐥  Shut down' |
+        pick '󰐥' --minimal-lines --width 22) || exit 0
+    case $choice in
+    *Lock) exec swaylock -f ;;
+    *Suspend) exec systemctl suspend ;;
+    *'Log out') exec niri msg action quit --skip-confirmation ;;
+    *Restart) exec systemctl reboot ;;
+    *'Shut down') exec systemctl poweroff ;;
+    esac
+    ;;
+
+power-button)
+    if on_ac; then exec swaylock -f; else exec systemctl suspend; fi
+    ;;
+
+notifications)
+    # On screen first, then history, newest first. Enter copies one.
+    list=$( (makoctl list -j; makoctl history -j) | jq -r '.[]
+        | "\(.app_name // "app"): \(.summary // "")  \(.body // "")" | gsub("\\s+"; " ")')
+    choice=$(printf '%s\n' "${list:-No notifications}" |
+        pick '󰂚' --minimal-lines --width 56 --lines 12) || exit 0
+    [ -z "$list" ] || printf '%s' "$choice" | wl-copy
+    ;;
+
+dnd)
+    makoctl mode -t do-not-disturb >/dev/null
+    pkill -RTMIN+9 -x waybar
+    ;;
+
+dnd-status)
+    if makoctl mode 2>/dev/null | grep -qx do-not-disturb; then
+        echo '{"text": "󰂛", "class": "dnd", "tooltip": "Do not disturb is on. Right-click to turn it off."}'
+    else
+        echo '{"text": "󰂚", "tooltip": "Click for history, right-click for do not disturb"}'
+    fi
+    ;;
+
+wallpaper)
+    dir="$HOME/.local/share/backgrounds"
+    # fuzzel shows each file as its own icon.
+    choice=$(find "$dir" -maxdepth 1 -type f -printf '%f\n' | sort |
+        while read -r f; do printf '%s\0icon\037%s\n' "$f" "$dir/$f"; done |
+        pick '󰸉' --minimal-lines --line-height 64 --width 36) || exit 0
+    exec "$HOME/.local/bin/wallpaper" "$dir/$choice"
+    ;;
+
+workspace)
+    name=$(fuzzel --dmenu --prompt-only '󰏫  ' --placeholder 'New name, or - to clear it' --width 30) || exit 0
+    if [ "$name" = - ]; then
+        exec niri msg action unset-workspace-name
+    fi
+    exec niri msg action set-workspace-name "$name"
+    ;;
+
+notes)
+    mkdir -p "$HOME/.local/share/notes"
+    exec "$HOME/.local/bin/term-app" nvim "$HOME/.local/share/notes/scratch.md"
+    ;;
+
+draw)
+    area=$(slurp -b 1e1e2e80 -c cba6f7ff -w 2) || exit 0
+    grim -g "$area" - | swappy -f -
+    ;;
+
+*)
+    echo 'usage: menu clipboard|emoji|calc|power|power-button|notifications|dnd|dnd-status|wallpaper|workspace|notes|draw' >&2
+    exit 2
+    ;;
+esac

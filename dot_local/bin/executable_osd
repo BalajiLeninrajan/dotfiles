@@ -1,0 +1,47 @@
+#!/bin/sh
+# Change volume or brightness and show the new level as a mako popup.
+# usage: osd volume <3%+|3%-> | mute | mic | brightness <5%+|5%->
+
+# Repeated presses replace the same popup.
+show() {
+    notify-send -a osd -t 1200 -h "string:x-canonical-private-synchronous:$1" \
+        ${3:+-h "int:value:$3"} "$2"
+}
+
+show_volume() {
+    # "Volume: 0.45" or "Volume: 0.45 [MUTED]"
+    out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@) || exit 1
+    pct=$(echo "$out" | awk '{ printf "%.0f", $2 * 100 }')
+    case $out in
+    *MUTED*) show volume "󰖁  Muted" 0 ;;
+    *) show volume "󰕾  $pct%" "$pct" ;;
+    esac
+}
+
+case ${1:?usage: osd volume|mute|mic|brightness} in
+volume)
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+    wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ "${2:?}"
+    show_volume
+    ;;
+mute)
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    show_volume
+    ;;
+mic)
+    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+    case $(wpctl get-volume @DEFAULT_AUDIO_SOURCE@) in
+    *MUTED*) show mic "󰍭  Mic off" ;;
+    *) show mic "󰍬  Mic on" ;;
+    esac
+    ;;
+brightness)
+    # The Touch Bar is a backlight too, so name the screen's.
+    dev=$(find /sys/class/backlight -mindepth 1 ! -name 'appletb*' -printf '%f\n' | head -n 1)
+    [ -n "$dev" ] || exit 1
+    # name,class,current,percent,max
+    pct=$(brightnessctl -m -d "$dev" set "${2:?}" | cut -d, -f4 | tr -d %)
+    show brightness "󰃠  $pct%" "$pct"
+    ;;
+*) exit 2 ;;
+esac

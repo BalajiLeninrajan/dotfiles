@@ -1,0 +1,46 @@
+#!/usr/bin/python3
+"""Work out one arithmetic expression: calc '3000/(0.23/1000000)'
+
+Takes + - * / // % ^, parentheses, and names from the math module. Spaces and
+commas inside numbers are dropped, so 13 043 478 works.
+"""
+
+import ast
+import math
+import operator as op
+import re
+import sys
+
+BINARY = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv,
+          ast.FloorDiv: op.floordiv, ast.Mod: op.mod, ast.Pow: op.pow}
+UNARY = {ast.USub: op.neg, ast.UAdd: op.pos}
+
+
+def value(node):
+    match node:
+        case ast.Constant(value=int() | float() as number):
+            return number
+        case ast.BinOp():
+            return BINARY[type(node.op)](value(node.left), value(node.right))
+        case ast.UnaryOp():
+            return UNARY[type(node.op)](value(node.operand))
+        case ast.Name(id=name) if not name.startswith("_"):
+            return getattr(math, name)
+        case ast.Call(func=ast.Name(id=name), args=args, keywords=[]):
+            func = {"abs": abs, "round": round}.get(name) or getattr(math, name)
+            return func(*map(value, args))
+    raise ValueError("not arithmetic")
+
+
+def main() -> None:
+    text = " ".join(sys.argv[1:]).replace("^", "**").replace("×", "*").replace("÷", "/")
+    text = re.sub(r"(?<=\d)[ ,](?=\d{3}(?!\d))", "", text)
+    try:
+        result = value(ast.parse(text.strip(), mode="eval").body)
+        print(f"{result:.12g}" if isinstance(result, float) else result)
+    except (ValueError, KeyError, SyntaxError, AttributeError, TypeError, ArithmeticError):
+        sys.exit("can't work that out")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,29 +1,31 @@
+// Every niri bind lives here. Pop-up menus are ~/.local/bin/menu, volume and
+// brightness go through ~/.local/bin/osd.
 binds {
-    Ctrl+Alt+Delete hotkey-overlay-title="Task Manager" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
-    Ctrl+Shift+R hotkey-overlay-title="Rename Workspace" { spawn "dms" "ipc" "call" "workspace-rename" "open"; }
-    Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "decrement" "3"; }
-    Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "increment" "3"; }
-    Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "dms" "ipc" "call" "lock" "lock"; }
-    Mod+Alt+P hotkey-overlay-title="Power Menu: Toggle" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
-    Mod+D hotkey-overlay-title="Application Launcher" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
-    Mod+M hotkey-overlay-title="Task Manager" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
-    Mod+N hotkey-overlay-title="Notification Center" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
-    Mod+P hotkey-overlay-title="Cycle Display Profile" { spawn "dms" "ipc" "outputs" "cycleProfile"; }
-    Mod+Shift+Comma hotkey-overlay-title="Settings" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
-    Mod+Shift+N hotkey-overlay-title="Notepad" { spawn "dms" "ipc" "call" "notepad" "toggle"; }
-    Mod+Shift+W hotkey-overlay-title="Create window rule" { spawn "dms" "ipc" "call" "window-rules" "toggle"; }
-    Mod+V hotkey-overlay-title="Clipboard Manager" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
-    Mod+Y hotkey-overlay-title="Browse Wallpapers" { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "3"; }
-    XF86AudioMicMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "micmute"; }
-    XF86AudioMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
-    XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
-    XF86AudioPause allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
-    XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
-    XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "3"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+    Mod+A hotkey-overlay-title="Calculator" { spawn-sh "~/.local/bin/menu calc"; }
+    Mod+Semicolon hotkey-overlay-title="Emoji and Symbols" { spawn-sh "~/.local/bin/menu emoji"; }
+    Ctrl+Alt+Delete hotkey-overlay-title="Task Manager" { spawn-sh "~/.local/bin/term-app btop"; }
+    Ctrl+Shift+R hotkey-overlay-title="Rename Workspace" { spawn-sh "~/.local/bin/menu workspace"; }
+    Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "playerctl volume 0.03-"; }
+    Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "playerctl volume 0.03+"; }
+    Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "swaylock" "-f"; }
+    Mod+Alt+P hotkey-overlay-title="Power Menu" { spawn-sh "~/.local/bin/menu power"; }
+    Mod+D hotkey-overlay-title="Application Launcher" { spawn-sh "pkill -x fuzzel || fuzzel"; }
+    Mod+M hotkey-overlay-title="Task Manager" { spawn-sh "~/.local/bin/term-app btop"; }
+    Mod+N hotkey-overlay-title="Notification History" { spawn-sh "~/.local/bin/menu notifications"; }
+    Mod+Shift+Comma hotkey-overlay-title="Settings" { spawn "env" "XDG_CURRENT_DESKTOP=GNOME" "gnome-control-center"; }
+    Mod+Shift+N hotkey-overlay-title="Notepad" { spawn-sh "~/.local/bin/menu notes"; }
+    Mod+V hotkey-overlay-title="Clipboard History" { spawn-sh "~/.local/bin/menu clipboard"; }
+    Mod+Y hotkey-overlay-title="Browse Wallpapers" { spawn-sh "~/.local/bin/menu wallpaper"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/.local/bin/osd volume 3%-"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "~/.local/bin/osd mic"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "~/.local/bin/osd mute"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPause allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/.local/bin/osd volume 3%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "~/.local/bin/osd brightness 5%-"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "~/.local/bin/osd brightness 5%+"; }
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
     Mod+3 { focus-workspace 3; }
@@ -116,7 +118,7 @@ binds {
     Mod+WheelScrollRight { focus-column-right; }
     Ctrl+Print { screenshot-screen; }
     Ctrl+XF86Launch1 { screenshot-screen; }
-    Mod+Shift+S hotkey-overlay-title="Screenshot: Draw" { spawn "dms" "screenshot" "draw"; }
+    Mod+Shift+S hotkey-overlay-title="Screenshot: Draw" { spawn-sh "~/.local/bin/menu draw"; }
     Print { screenshot; }
     XF86Launch1 { screenshot; }
     Mod+Shift+E { quit; }
@@ -124,4 +126,26 @@ binds {
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Tab repeat=false { toggle-overview; }
+
+    // These bring niri closer to the Paneru setup on macOS.
+    Mod+Space { toggle-window-floating; }
+    Mod+Shift+Space { switch-focus-between-floating-and-tiling; }
+
+    Mod+I { focus-workspace-down; }
+    Mod+O { focus-workspace-up; }
+    Mod+Shift+I { move-column-to-workspace-down; }
+    Mod+Shift+O { move-column-to-workspace-up; }
+
+    Mod+Ctrl+I { move-workspace-down; }
+    Mod+Ctrl+O { move-workspace-up; }
+
+    Mod+Return hotkey-overlay-title="Open Herdr" { spawn-sh "~/.local/bin/herdr-app"; }
+    Mod+E hotkey-overlay-title="File Manager" { spawn-sh "~/.local/bin/term-app yazi"; }
+    Mod+B hotkey-overlay-title="Browser" { spawn "flatpak" "run" "app.zen_browser.zen"; }
+    Mod+Shift+P repeat=false hotkey-overlay-title="Toggle Display Mirroring" { spawn-sh "~/.local/bin/mirror-display"; }
+
+    // Lock on AC, suspend on battery. Binding it replaces niri's built-in
+    // suspend; swayidle still locks before suspending. The supply's name
+    // varies by kernel, so match on its type.
+    XF86PowerOff allow-when-locked=true { spawn-sh "~/.local/bin/menu power-button"; }
 }

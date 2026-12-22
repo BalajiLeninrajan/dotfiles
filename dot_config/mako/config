@@ -1,0 +1,65 @@
+# Catppuccin Mocha, mauve accent.
+font=Adwaita Sans 11
+background-color=#1e1e2e
+text-color=#cdd6f4
+border-color=#cba6f7
+progress-color=over #45475a
+border-size=2
+border-radius=10
+padding=12,14
+margin=8
+width=360
+height=160
+icons=1
+max-icon-size=40
+icon-path=/home/balaji/.local/share/icons/Colloid-Purple-Catppuccin-Dark:/home/balaji/.local/share/icons/Colloid-Purple-Catppuccin
+format=<b>%s</b>\n%b
+default-timeout=5000
+max-history=50
+max-visible=4
+layer=overlay
+anchor=top-right
+on-button-left=invoke-default-action
+on-button-right=dismiss
+
+[urgency=low]
+border-color=#45475a
+
+[urgency=critical]
+border-color=#f38ba8
+default-timeout=0
+
+# Volume and brightness, sent by ~/.local/bin/osd.
+[app-name=osd]
+anchor=bottom-center
+outer-margin=0,0,48
+width=240
+padding=10,16
+text-alignment=center
+font=JetBrainsMono Nerd Font 12
+format=%s
+border-color=#45475a
+progress-color=over #585b70
+history=0
+
+# Dictation state, sent by walkie.
+[app-name=walkie]
+anchor=bottom-center
+outer-margin=0,0,48
+width=260
+text-alignment=center
+format=%s
+border-color=#cba6f7
+history=0
+
+[mode=do-not-disturb]
+invisible=1
+
+[mode=do-not-disturb urgency=critical]
+invisible=0
+
+[mode=do-not-disturb app-name=osd]
+invisible=0
+
+[mode=do-not-disturb app-name=walkie]
+invisible=0

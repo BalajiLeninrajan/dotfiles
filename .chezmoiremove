@@ -9,3 +9,8 @@
 
 # Removed with the Revive Herdr mod; hc resumes agents over OSC 7577.
 .config/herdr-app/mods/revive
+
+# Removed with DMS. ~/.config/dms and ~/.config/niri/dms stay, since they hold
+# plugins and per-machine monitor settings chezmoi never tracked.
+.config/environment.d/90-dms.conf
+.config/systemd/user/dms.service.d/patched-shell.conf

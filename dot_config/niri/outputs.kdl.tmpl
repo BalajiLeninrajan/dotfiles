@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.hostname "shodan" -}}
+output "eDP-1" {
+    mode "2560x1600@60.001"
+    scale 1.75
+    position x=0 y=0
+}
+{{ else -}}
+// Monitor settings DMS wrote on this machine, if it ever ran here.
+include optional=true "dms/outputs.kdl"
+{{ end -}}

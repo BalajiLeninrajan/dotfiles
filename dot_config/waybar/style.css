@@ -1,0 +1,95 @@
+/* Catppuccin Mocha, mauve accent. No animations or transitions, on purpose. */
+@define-color crust    #11111b;
+@define-color base     #1e1e2e;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color overlay0 #6c7086;
+@define-color subtext0 #a6adc8;
+@define-color text     #cdd6f4;
+@define-color mauve    #cba6f7;
+@define-color pink     #f5c2e7;
+@define-color peach    #fab387;
+@define-color yellow   #f9e2af;
+@define-color green    #a6e3a1;
+@define-color sky      #89dceb;
+@define-color blue     #89b4fa;
+@define-color red      #f38ba8;
+
+* {
+    all: unset;
+    font-family: "Adwaita Sans", "Noto Sans Tamil", "JetBrainsMono Nerd Font Propo";
+    font-size: 13px;
+    font-feature-settings: "tnum";
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+/* Every group is one pill floating over the wallpaper. */
+#workspaces, #window, #mpris, #clock, #tray, #usage, #status, #battery, #session {
+    background: @base;
+    border-radius: 10px;
+    margin: 4px 0 0 4px;
+    padding: 0 10px;
+    min-height: 26px;
+}
+#battery, #session { margin-left: 4px; }
+#session { margin-right: 4px; }
+
+#image.logo { margin: 4px 2px 0 8px; }
+
+#workspaces { padding: 0 4px; }
+#workspaces button {
+    color: @subtext0;
+    border-radius: 7px;
+    margin: 4px 1px;
+    /* The label ends in a thin space even without a name. */
+    padding: 0 5px 0 8px;
+}
+#workspaces button.empty   { color: @overlay0; }
+#workspaces button:hover   { background: @surface0; color: @text; }
+#workspaces button.active  { background: @surface1; color: @text; }
+#workspaces button.focused { background: @mauve; color: @crust; font-weight: 700; }
+#workspaces button.urgent  { background: @red; color: @crust; }
+
+#window { color: @subtext0; }
+window#waybar.empty #window { background: transparent; padding: 0; margin: 0; }
+
+#clock { font-weight: 600; }
+#mpris { color: @pink; }
+#mpris.paused { color: @overlay0; }
+
+#cpu, #wireplumber, #bluetooth, #network { margin-right: 12px; }
+#cpu    { color: @peach; }
+#memory { color: @yellow; }
+#cpu.high, #memory.high { color: @red; }
+
+#wireplumber { color: @sky; }
+#bluetooth, #network { color: @blue; }
+#wireplumber.muted, #bluetooth.off, #bluetooth.disabled, #network.disconnected { color: @overlay0; }
+#power-profiles-daemon { color: @subtext0; }
+#power-profiles-daemon.power-saver { color: @green; }
+#power-profiles-daemon.performance { color: @red; }
+
+#battery { color: @green; }
+#battery.warning:not(.charging):not(.plugged)  { color: @yellow; }
+#battery.critical:not(.charging):not(.plugged) { background: @red; color: @crust; font-weight: 700; }
+
+#custom-notifications { color: @mauve; margin-right: 12px; }
+#custom-notifications.dnd { color: @overlay0; }
+#custom-power { color: @red; }
+
+tooltip, menu {
+    background: @base;
+    border: 1px solid @surface1;
+    border-radius: 10px;
+    color: @text;
+}
+tooltip { padding: 6px 10px; }
+menu { padding: 6px; }
+menuitem { border-radius: 6px; padding: 5px 10px; }
+menuitem:hover { background: @surface0; }
+menuitem:disabled { color: @overlay0; }
+menu separator { background: @surface0; min-height: 1px; margin: 4px 0; }

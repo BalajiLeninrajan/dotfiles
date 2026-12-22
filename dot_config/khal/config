@@ -1,5 +1,4 @@
 # Calendars that vdirsyncer keeps in ~/.local/share/calendars.
-# DMS's calendar card reads events through khal too.
 
 [calendars]
 

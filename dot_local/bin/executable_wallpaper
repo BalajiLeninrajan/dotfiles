@@ -1,0 +1,25 @@
+#!/bin/sh
+# Set the wallpaper, and make the blurred copy swaylock shows.
+# usage: wallpaper <file> | wallpaper --init
+# --init only fills in what's missing. swaybg.service runs it before starting.
+set -eu
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper"
+default="$HOME/.local/share/backgrounds/purple_rain.png"
+mkdir -p "$state"
+
+if [ "${1:?usage: wallpaper <file> | --init}" = --init ]; then
+    [ -e "$state/current" ] || ln -sfn "$default" "$state/current"
+else
+    file=$(realpath -e -- "$1")
+    ln -sfn "$file" "$state/current"
+    rm -f "$state/lock.png"
+fi
+
+# Blurring a small copy is quick and looks the same scaled back up.
+if [ ! -e "$state/lock.png" ] && command -v magick >/dev/null; then
+    magick "$state/current" -resize 960x -blur 0x8 -modulate 75 "$state/lock.tmp.png" &&
+        mv "$state/lock.tmp.png" "$state/lock.png"
+fi
+
+[ "$1" = --init ] || systemctl --user restart swaybg.service

@@ -1,0 +1,14 @@
+[Unit]
+Description=Wallpaper
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStartPre=%h/.local/bin/wallpaper --init
+ExecStart=/usr/bin/swaybg -m fill -i %h/.local/state/wallpaper/current
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=niri.service
