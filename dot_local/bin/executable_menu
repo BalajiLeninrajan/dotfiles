@@ -8,10 +8,11 @@ dnd | dnd-status | power-button | notes) ;;
 *) pkill -x fuzzel && exit 0 ;;
 esac
 
+# usage: pick <placeholder> [fuzzel args...]
 pick() {
-    prompt=$1
+    hint=$1
     shift
-    fuzzel --dmenu --prompt "$prompt  " --placeholder '' "$@"
+    fuzzel --dmenu --placeholder "$hint" "$@"
 }
 
 # True when a wall adapter is plugged in, whatever this kernel calls it.
@@ -27,7 +28,7 @@ case ${1:-} in
 clipboard)
     # The tab hides cliphist's id column but keeps it in the chosen line.
     choice=$("$HOME/.local/bin/clip-list" |
-        pick '󰅇' --with-nth 2 --width 52 --lines 8 --line-height 42) || exit 0
+        pick 'Search clipboard history...' --with-nth 2 --lines 6 --line-height 48) || exit 0
     [ -n "$choice" ] || exit 0
     printf '%s' "$choice" | cliphist decode | wl-copy
     ;;
@@ -35,7 +36,7 @@ clipboard)
 emoji)
     list="${XDG_CACHE_HOME:-$HOME/.cache}/menu-emoji.txt"
     [ -s "$list" ] || "$HOME/.local/bin/emoji-list" >"$list" || exit 1
-    choice=$(pick '󰇲' --width 50 <"$list") || exit 0
+    choice=$(pick 'Search emoji and symbols...' <"$list") || exit 0
     char=${choice%% *}
     printf '%s' "$char" | wl-copy
     command -v wtype >/dev/null && wtype "$char"
@@ -45,7 +46,7 @@ calc)
     # Copies each answer and shows it above the prompt. Escape closes.
     message=
     while :; do
-        input=$(fuzzel --dmenu --prompt-only '󰃬  ' --width 36 --placeholder 'Type a sum' \
+        input=$(fuzzel --dmenu --prompt-only ' ' --placeholder 'Type a sum...' \
             ${message:+--mesg "$message"}) || exit 0
         if answer=$(timeout 2 "$HOME/.local/bin/calc" "$input" 2>/dev/null); then
             printf '%s' "$answer" | wl-copy
@@ -59,7 +60,7 @@ calc)
 power)
     choice=$(printf '%s\n' '󰌾  Lock' '󰒲  Suspend' '󰍃  Log out' \
         '󰜉  Restart' '󰐥  Shut down' |
-        pick '󰐥' --minimal-lines --width 22) || exit 0
+        pick 'Power...' --minimal-lines) || exit 0
     case $choice in
     *Lock) exec swaylock -f ;;
     *Suspend) exec systemctl suspend ;;
@@ -78,7 +79,7 @@ notifications)
     list=$( (makoctl list -j; makoctl history -j) | jq -r '.[]
         | "\(.app_name // "app"): \(.summary // "")  \(.body // "")" | gsub("\\s+"; " ")')
     choice=$(printf '%s\n' "${list:-No notifications}" |
-        pick '󰂚' --minimal-lines --width 56 --lines 12) || exit 0
+        pick 'Search notifications...' --minimal-lines) || exit 0
     [ -z "$list" ] || printf '%s' "$choice" | wl-copy
     ;;
 
@@ -104,12 +105,12 @@ wallpaper)
             [ "$tiles/$f.png" -nt "$dir/$f" ] || "$HOME/.local/bin/tile" "$dir/$f" "$tiles/$f.png"
             printf '%s\0icon\037%s\n' "$f" "$tiles/$f.png"
         done |
-        pick '󰸉' --minimal-lines --line-height 56 --width 36) || exit 0
+        pick 'Search wallpapers...' --minimal-lines --lines 6 --line-height 48) || exit 0
     exec "$HOME/.local/bin/wallpaper" "$dir/$choice"
     ;;
 
 workspace)
-    name=$(fuzzel --dmenu --prompt-only '󰏫  ' --placeholder 'New name, or - to clear it' --width 30) || exit 0
+    name=$(fuzzel --dmenu --prompt-only ' ' --placeholder 'Rename workspace, or - to clear its name...') || exit 0
     if [ "$name" = - ]; then
         exec niri msg action unset-workspace-name
     fi
