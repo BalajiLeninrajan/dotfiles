@@ -1,0 +1,27 @@
+#!/bin/sh
+# Show gtkgreet, fill in the username, and close niri after the login.
+# Installed to /etc/greetd by ~/.config/greetd/install.
+# gtkgreet 0.8 can't preset a username. Newer code has `-u`, so once Fedora
+# ships it, use that and drop the typing below.
+user={{ .chezmoi.username }}
+
+gtkgreet -l -c niri-session -s "${GREETER_STYLE:-/etc/greetd/gtkgreet.css}" &
+greeter=$!
+
+# Wait for the window, up to 10 seconds.
+for _ in $(seq 100); do
+    niri msg -j layers 2>/dev/null | grep -q '"keyboard_interactivity":"[EO]' && break
+    sleep 0.1
+done
+
+# GTK 3 only accepts Enter from its usual key position. Naming the first 28 keys
+# of a US keyboard in order, as releases, puts it there without typing anything.
+keys=
+for k in Escape 1 2 3 4 5 6 7 8 9 0 minus equal BackSpace Tab \
+    q w e r t y u i o p bracketleft bracketright Return; do
+    keys="$keys -p $k"
+done
+wtype $keys -s 300 -d 20 "$user" -s 100 -k Return || true
+
+wait "$greeter"
+niri msg action quit --skip-confirmation

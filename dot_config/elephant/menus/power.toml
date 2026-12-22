@@ -5,7 +5,7 @@ name_pretty = "Power"
 fixed_order = true
 
 [actions]
-lock = "swaylock -f"
+lock = "sh -c ~/.local/bin/lock"
 suspend = "systemctl suspend"
 logout = "niri msg action quit --skip-confirmation"
 reboot = "systemctl reboot"
@@ -14,7 +14,7 @@ poweroff = "systemctl poweroff"
 [[entries]]
 text = "Lock"
 icon = "system-lock-screen"
-actions = { "menus:default" = "swaylock -f" }
+actions = { "menus:default" = "sh -c ~/.local/bin/lock" }
 
 [[entries]]
 text = "Suspend"

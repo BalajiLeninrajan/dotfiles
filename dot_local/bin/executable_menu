@@ -20,7 +20,7 @@ power) exec walker --nosearch -m menus:power ;;
 wallpaper) exec walker -m menus:wallpaper ;;
 
 power-button)
-    if on_ac; then exec swaylock -f; else exec systemctl suspend; fi
+    if on_ac; then exec "$HOME/.local/bin/lock"; else exec systemctl suspend; fi
     ;;
 
 notifications)

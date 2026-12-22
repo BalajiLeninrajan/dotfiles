@@ -6,9 +6,9 @@ Requisite=graphical-session.target
 
 [Service]
 ExecStart=/usr/bin/swayidle -w \
-    before-sleep 'swaylock -f' \
-    lock 'swaylock -f' \
-    timeout 30 'pgrep -x swaylock >/dev/null && niri msg action power-off-monitors'
+    before-sleep '%h/.local/bin/lock' \
+    lock '%h/.local/bin/lock' \
+    timeout 30 'pgrep -x "gtklock|swaylock" >/dev/null && niri msg action power-off-monitors'
 Restart=on-failure
 RestartSec=2
 

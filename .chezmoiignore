@@ -47,6 +47,7 @@ Library
 .local/share/fonts
 .local/share/applications
 .local/bin/term-app
+.local/bin/lock
 .local/bin/menu
 .local/bin/osd
 .local/bin/unread
@@ -99,6 +100,7 @@ Library
 .local/share/fonts
 .local/share/applications
 .local/bin/term-app
+.local/bin/lock
 .local/bin/menu
 .local/bin/osd
 .local/bin/unread

@@ -7,7 +7,7 @@ binds {
     Ctrl+Shift+R hotkey-overlay-title="Rename Workspace" { spawn-sh "~/.local/bin/menu workspace"; }
     Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "playerctl volume 0.03-"; }
     Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "playerctl volume 0.03+"; }
-    Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "swaylock" "-f"; }
+    Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn-sh "~/.local/bin/lock"; }
     Mod+Alt+P hotkey-overlay-title="Power Menu" { spawn-sh "~/.local/bin/menu power"; }
     Mod+D hotkey-overlay-title="Application Launcher" { spawn-sh "~/.local/bin/menu apps"; }
     Mod+M hotkey-overlay-title="Task Manager" { spawn-sh "~/.local/bin/term-app btop"; }

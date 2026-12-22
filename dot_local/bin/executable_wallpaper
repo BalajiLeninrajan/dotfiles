@@ -1,5 +1,5 @@
 #!/bin/sh
-# Set the wallpaper, and make the blurred copy swaylock shows.
+# Set the wallpaper, and make the blurred copy the lock screen shows.
 # usage: wallpaper <file> | wallpaper --init
 # --init only fills in what's missing. swaybg.service runs it before starting.
 set -eu

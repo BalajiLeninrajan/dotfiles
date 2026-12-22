@@ -16,6 +16,7 @@ niri validate -c "$here/gtkgreet.kdl"
 install -m 0644 "$home/.config/gtklock/style.css" "$etc/gtkgreet.css"
 install -m 0644 "$home/.local/state/wallpaper/lock.png" "$etc/background.png"
 install -m 0644 "$here/gtkgreet.kdl" "$etc/gtkgreet.kdl"
+install -m 0644 "$here/gtkgreet-run" "$etc/gtkgreet-run"
 install -m 0644 "$here/config.toml" "$etc/config.toml"
 restorecon -R "$etc" 2>/dev/null || true
 echo "Login screen installed. It shows at the next logout or reboot."

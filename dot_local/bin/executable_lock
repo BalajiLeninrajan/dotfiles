@@ -1,0 +1,19 @@
+#!/bin/sh
+# Lock the screen, and return once it really is locked, so suspend can wait.
+# `gtklock -d` gives up waiting after a second, hence the flag file. If gtklock
+# fails, swaylock takes over.
+set -u
+
+flag="$XDG_RUNTIME_DIR/screen-locked"
+if ! pgrep -u "$(id -u)" -x 'gtklock|swaylock' >/dev/null; then
+    rm -f "$flag"
+    gtklock -d --lock-command "touch $flag"
+fi
+
+# logind waits 5 seconds at most before it suspends anyway.
+for _ in $(seq 35); do
+    [ -e "$flag" ] && exit 0
+    pgrep -u "$(id -u)" -x 'gtklock|swaylock' >/dev/null || break
+    sleep 0.1
+done
+swaylock -f && touch "$flag"

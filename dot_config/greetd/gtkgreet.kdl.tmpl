@@ -1,7 +1,7 @@
 // The niri that shows the login screen. Installed to /etc/greetd by
 // ~/.config/greetd/install. No binds, so no key can start a program from here.
 // It quits when gtkgreet does, and greetd then starts the session.
-spawn-at-startup "sh" "-c" "gtkgreet -l -c niri-session -s /etc/greetd/gtkgreet.css; niri msg action quit --skip-confirmation"
+spawn-at-startup "sh" "/etc/greetd/gtkgreet-run"
 
 environment {
     GTK_THEME "Adwaita:dark"

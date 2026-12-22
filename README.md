@@ -24,7 +24,7 @@ macOS only:
 
 Linux only:
 
-- Niri, with waybar, mako, Walker, swaylock, swayidle and swaybg around it. See [Desktop](#desktop)
+- Niri, with waybar, mako, Walker, gtklock, swayidle and swaybg around it. See [Desktop](#desktop)
 - qt5ct/qt6ct, and an `environment.d` entry for the session's variables
 - The wallpaper (`~/.local/share/backgrounds/`)
 - Flatpak apps, installed per user from Flathub by `run_onchange_after_install-flatpaks.sh`. It skips any app already installed, system-wide or per user
@@ -233,7 +233,7 @@ they're on screen. Walker and Elephant come from
 ```sh
 sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 sudo dnf install walker elephant elephant-{desktopapplications,clipboard,calc,symbols,unicode,menus} \
-  qalculate waybar mako swaylock swayidle swaybg mate-polkit brightnessctl playerctl grim slurp swappy wtype wl-clipboard
+  qalculate waybar mako gtklock swaylock swayidle swaybg mate-polkit brightnessctl playerctl grim slurp swappy wtype wl-clipboard
 chezmoi apply
 ```
 
@@ -257,7 +257,8 @@ command and leaves the units alone.
 |---|---|
 | `menu` | Opens each pop-up menu in Walker. Power, wallpaper and notifications are defined in `.config/elephant/menus/` |
 | `osd` | Changes volume or brightness and shows the level through mako |
-| `wallpaper` | Sets the wallpaper and makes the blurred copy swaylock shows |
+| `wallpaper` | Sets the wallpaper and makes the blurred copy the lock screen shows |
+| `lock` | Locks with gtklock, or with swaylock if that fails. Returns once the screen is locked |
 | `unread` | Unread counts for chat and mail |
 
 | Key | Opens |
@@ -309,7 +310,8 @@ sudo ~/.config/greetd/install
 ```
 
 Run the last line again after changing the wallpaper or `.config/gtklock/style.css`.
-It keeps the first `config.toml` it replaces. To undo it, log in on another console
+`.config/greetd/gtkgreet-run` types the username, because gtkgreet 0.8 can't preset one.
+After a wrong password you type it yourself. The script keeps the first `config.toml` it replaces. To undo it, log in on another console
 with `Ctrl+Alt+F3` and run:
 
 ```sh
