@@ -7,7 +7,7 @@
     "spacing": 0,
     "reload_style_on_change": false,
 
-    "modules-left": ["image#logo", "niri/workspaces", "niri/window"],
+    "modules-left": ["custom/logo", "niri/workspaces", "niri/window"],
     "modules-center": ["mpris", "clock"],
     "modules-right": ["tray", "group/usage", "group/status", "battery", "group/session"],
 
@@ -18,11 +18,8 @@
     },
     "group/session": { "orientation": "inherit", "modules": ["custom/notifications", "custom/power"] },
 
-    "image#logo": {
-        // "path" doesn't expand ~, so print it instead.
-        "exec": "echo $HOME/.config/waybar/logo.png",
-        "size": 18,
-        "interval": "once",
+    "custom/logo": {
+        "format": "󰄛",
         "tooltip": false,
         "on-click": "fuzzel",
         "on-click-right": "~/.local/bin/menu power"

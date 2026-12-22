@@ -27,15 +27,17 @@ window#waybar {
     color: @text;
 }
 
-#window, #mpris, #clock, #tray, #usage, #status, #battery, #session { padding: 0 8px; }
-#session { padding-right: 10px; }
+#window, #mpris, #clock, #tray, #usage, #status, #battery, #session { padding: 0 10px; }
+#session { padding-right: 14px; }
 
-#image.logo { margin: 0 4px 0 8px; }
+#custom-logo { color: @mauve; font-size: 15px; padding: 0 6px 0 12px; }
+
+#workspaces { margin: 0 8px; }
 
 #workspaces button {
     color: @subtext0;
     border-radius: 6px;
-    margin: 2px 1px;
+    margin: 4px 2px;
     /* The label ends in a thin space even without a name. */
     padding: 0 4px 0 7px;
 }
