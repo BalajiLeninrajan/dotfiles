@@ -4,7 +4,7 @@
    Sizes are px only. gtkgreet fixes its clock at 32pt, so its niri config scales
    pt by 2.5 to reach the 107px used here, and anything else in pt would grow too. */
 @define-color crust    #11111b;
-@define-color surface0 #313244;
+@define-color base     #1e1e2e;
 @define-color surface1 #45475a;
 @define-color subtext0 #a6adc8;
 @define-color subtext1 #bac2de;
@@ -50,18 +50,18 @@ window #date-label, window.focused:not(.hidden) #date-label {
 /* The label, the entry and the button are separate widgets, drawn as one field.
    Shadows without blur fill the gaps. The button takes the last 104px. */
 #input-label, #body > box > box:first-child > label {
-    background: @surface0;
+    background: @base;
     border-radius: 12px 0 0 12px;
     min-width: 76px;
     padding: 0 6px 0 18px;
     color: @subtext0;
 }
 entry {
-    background: @surface0;
+    background: @base;
     border: none;
     border-radius: 0;
     margin-right: 104px;
-    box-shadow: -5px 0 0 @surface0;
+    box-shadow: -5px 0 0 @base;
     outline: none;
     min-height: 48px;
     padding: 0 16px 0 8px;
@@ -86,7 +86,7 @@ combobox entry {
 }
 combobox button.combo {
     min-width: 0;
-    background: @surface0;
+    background: @base;
     border-radius: 0 12px 12px 0;
     min-height: 40px;
     margin: 0;
@@ -97,7 +97,7 @@ combobox arrow { color: @subtext0; }
 /* Lifted out of its own row into the right end of the field. The two margins
    cancel out, which leaves the row 40px tall for the error text. */
 button {
-    background: @surface0;
+    background: @base;
     border: none;
     box-shadow: none;
     border-radius: 9px;
@@ -122,7 +122,7 @@ button label { font-weight: 600; color: @text; }
 button:hover, button:focus { background: @surface1; }
 button.suggested-action {
     background: @mauve;
-    box-shadow: 0 0 0 4px @surface0, -13px 0 0 4px @surface0;
+    box-shadow: 0 0 0 4px @base, -13px 0 0 4px @base;
 }
 button.suggested-action label { color: @crust; }
 button.suggested-action:hover, button.suggested-action:focus { background: @lavender; }
