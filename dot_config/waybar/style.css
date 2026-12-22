@@ -1,9 +1,11 @@
-/* Catppuccin Mocha, mauve accent. No animations or transitions, on purpose. */
+/* catppuccin-neu v2.0.1, written out for GTK. The bar is page ground, so mantle. No animations or transitions, on purpose. */
 @define-color crust    #11111b;
-@define-color base     #1e1e2e;
+@define-color mantle   #181825;
+@define-color overlay  #2f3042;
 @define-color surface0 #313244;
 @define-color surface1 #45475a;
-@define-color overlay0 #6c7086;
+@define-color surface2 #585b70;
+@define-color overlay1 #7f849c;
 @define-color subtext0 #a6adc8;
 @define-color text     #cdd6f4;
 @define-color mauve    #cba6f7;
@@ -23,7 +25,7 @@
 }
 
 window#waybar {
-    background: @base;
+    background: @mantle;
     color: @text;
 }
 
@@ -39,7 +41,7 @@ window#waybar {
     /* The label ends in a thin space even without a name. */
     padding: 0 4px 0 7px;
 }
-#workspaces button.empty   { color: @overlay0; }
+#workspaces button.empty   { color: @overlay1; }
 #workspaces button:hover   { background: @surface0; color: @text; }
 #workspaces button.active  { background: @surface1; color: @text; }
 #workspaces button.focused { background: @mauve; color: @crust; font-weight: 700; }
@@ -49,7 +51,7 @@ window#waybar {
 
 #clock { font-weight: 600; }
 #mpris { color: @pink; }
-#mpris.paused { color: @overlay0; }
+#mpris.paused { color: @overlay1; }
 
 #cpu, #wireplumber, #bluetooth, #network { margin-right: 12px; }
 #cpu    { color: @peach; }
@@ -58,7 +60,7 @@ window#waybar {
 
 #wireplumber { color: @sky; }
 #bluetooth, #network { color: @blue; }
-#wireplumber.muted, #bluetooth.off, #bluetooth.disabled, #network.disconnected { color: @overlay0; }
+#wireplumber.muted, #bluetooth.off, #bluetooth.disabled, #network.disconnected { color: @overlay1; }
 #power-profiles-daemon { color: @subtext0; }
 #power-profiles-daemon.power-saver { color: @green; }
 #power-profiles-daemon.performance { color: @red; }
@@ -68,18 +70,18 @@ window#waybar {
 #battery.critical:not(.charging):not(.plugged) { color: @red; font-weight: 700; }
 
 #custom-notifications { color: @mauve; margin-right: 12px; }
-#custom-notifications.dnd { color: @overlay0; }
+#custom-notifications.dnd { color: @overlay1; }
 #custom-power { color: @red; }
 
 tooltip, menu {
-    background: @base;
-    border: 1px solid @surface1;
-    border-radius: 10px;
+    background: @overlay;
+    border: 1px solid @surface2;
+    border-radius: 12px;
     color: @text;
 }
 tooltip { padding: 6px 10px; }
 menu { padding: 6px; }
 menuitem { border-radius: 6px; padding: 5px 10px; }
-menuitem:hover { background: @surface0; }
-menuitem:disabled { color: @overlay0; }
-menu separator { background: @surface0; min-height: 1px; margin: 4px 0; }
+menuitem:hover { background: @surface1; }
+menuitem:disabled { color: @overlay1; }
+menu separator { background: @surface1; min-height: 1px; margin: 4px 0; }
