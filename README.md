@@ -254,7 +254,7 @@ command and leaves the units alone.
 | `menu` | Every pop-up menu, drawn by fuzzel |
 | `osd` | Changes volume or brightness and shows the level through mako |
 | `wallpaper` | Sets the wallpaper and makes the blurred copy swaylock shows |
-| `calc`, `clip-list`, `emoji-list`, `tile` | Used by `menu` |
+| `calc`, `clip-list`, `emoji-list`, `tile`, `unread` | Used by `menu` |
 
 | Key | Opens |
 |---|---|
@@ -262,7 +262,7 @@ command and leaves the units alone.
 | `Mod+V` | Clipboard history |
 | `Mod+A` | Calculator |
 | `Mod+Semicolon` | Emoji and symbols |
-| `Mod+N` | Notification history. Right-click the bell for do not disturb |
+| `Mod+N` | Notification history, Enter opens the chat or mail app. Right-click the bell for do not disturb |
 | `Mod+Y` | Wallpapers |
 | `Mod+Alt+P` | Power |
 | `Mod+Shift+S` | Screenshot, to the clipboard and `~/Pictures/Screenshots` |

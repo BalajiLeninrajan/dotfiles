@@ -1,0 +1,13 @@
+[Unit]
+Description=Clear an app's unread count when its window gets focus
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/unread watch
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=niri.service

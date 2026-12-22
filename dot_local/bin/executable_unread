@@ -1,0 +1,62 @@
+#!/bin/sh
+# Unread counts for chat and mail, shown beside the bell in waybar. mako adds to
+# them, and focusing an app's window clears its count.
+# usage: unread add <app> | clear | watch | bar | focus <app>
+set -eu
+
+dir="$XDG_RUNTIME_DIR/unread"
+mkdir -p "$dir"
+
+refresh() { pkill -RTMIN+9 -x waybar || true; }
+
+# The app a niri app id belongs to. The menu and mako's config use these names.
+app_of() {
+    case $1 in
+    *.discordo) echo discord ;;
+    *.iamb) echo matrix ;;
+    *.aerc | *[Tt]hunderbird*) echo mail ;;
+    *[Bb]eeper*) echo beeper ;;
+    esac
+}
+
+focused() { app_of "$(niri msg -j focused-window | jq -r '.app_id // ""')"; }
+
+case ${1:-} in
+add)
+    [ "$(focused)" = "$2" ] && exit 0
+    echo >>"$dir/$2"
+    refresh
+    ;;
+clear)
+    rm -f "$dir"/*
+    refresh
+    ;;
+watch)
+    niri msg -j event-stream | while read -r event; do
+        case $event in
+        '{"WindowFocusChanged"'*)
+            app=$(focused)
+            if [ -n "$app" ] && [ -e "$dir/$app" ]; then
+                rm -f "$dir/$app"
+                refresh
+            fi
+            ;;
+        esac
+    done
+    ;;
+bar)
+    # Prints Pango markup, one colored count per app with something unread.
+    for app in 'discord 󰙯 #89b4fa' 'matrix 󰘨 #a6e3a1' 'mail 󰇮 #f9e2af' 'beeper 󰭹 #89dceb'; do
+        set -- $app
+        [ -e "$dir/$1" ] || continue
+        printf "<span color='%s'><b>%s %s</b></span>  " "$3" "$2" "$(wc -l <"$dir/$1")"
+    done
+    ;;
+focus)
+    niri msg -j windows | jq -r '.[] | "\(.id) \(.app_id)"' | while read -r id app_id; do
+        [ "$(app_of "$app_id")" = "$2" ] || continue
+        niri msg action focus-window --id "$id"
+        break
+    done
+    ;;
+esac

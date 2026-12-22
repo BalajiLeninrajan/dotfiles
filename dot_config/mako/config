@@ -29,6 +29,48 @@ border-color=#45475a
 border-color=#f38ba8
 default-timeout=0
 
+# The clipboard menu already has every screenshot.
+[app-name=niri]
+history=0
+
+# Chat and mail. Ghostty sends its own name and icon for terminal apps, so the
+# window class is what tells them apart. Each one counts as unread in the bar.
+[desktop-entry=com.mitchellh.ghostty.discordo]
+icons=0
+border-color=#89b4fa
+format=<span color="#89b4fa">󰙯  Discord</span>\n<b>%s</b>\n%b
+on-notify=exec ~/.local/bin/unread add discord
+
+[desktop-entry=com.mitchellh.ghostty.iamb]
+icons=0
+border-color=#a6e3a1
+format=<span color="#a6e3a1">󰘨  Matrix</span>\n<b>%s</b>\n%b
+on-notify=exec ~/.local/bin/unread add matrix
+
+[app-name=iamb]
+icons=0
+border-color=#a6e3a1
+format=<span color="#a6e3a1">󰘨  Matrix</span>\n<b>%s</b>\n%b
+on-notify=exec ~/.local/bin/unread add matrix
+
+[desktop-entry=com.mitchellh.ghostty.aerc]
+icons=0
+border-color=#f9e2af
+format=<span color="#f9e2af">󰇮  Mail</span>\n<b>%s</b>\n%b
+on-notify=exec ~/.local/bin/unread add mail
+
+[app-name=Thunderbird]
+icons=0
+border-color=#f9e2af
+format=<span color="#f9e2af">󰇮  Mail</span>\n<b>%s</b>\n%b
+on-notify=exec ~/.local/bin/unread add mail
+
+[app-name=Beeper]
+icons=0
+border-color=#89dceb
+format=<span color="#89dceb">󰭹  Beeper</span>\n<b>%s</b>\n%b
+on-notify=exec ~/.local/bin/unread add beeper
+
 # Volume and brightness, sent by ~/.local/bin/osd.
 [app-name=osd]
 anchor=bottom-center

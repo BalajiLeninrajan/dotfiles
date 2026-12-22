@@ -21,14 +21,14 @@ if [ -n "$missing" ]; then
 fi
 
 wants="$HOME/.config/systemd/user/niri.service.wants"
-[ -L "$wants/waybar.service" ] && [ ! -L "$wants/dms.service" ] && exit 0
+[ -L "$wants/unread.service" ] && [ ! -L "$wants/dms.service" ] && exit 0
 
 systemctl --user daemon-reload
 for old in dms dsearch; do
     systemctl --user disable "$old.service" 2>/dev/null || true
 done
 systemctl --user add-wants niri.service waybar.service mako.service swaybg.service \
-    swayidle.service polkit-agent.service cliphist.service
+    swayidle.service polkit-agent.service cliphist.service unread.service
 echo "desktop: DMS is off from the next login. Log out and back in to switch."
 {{ else -}}
 #!/bin/sh

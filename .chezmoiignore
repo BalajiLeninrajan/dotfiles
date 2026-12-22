@@ -51,6 +51,7 @@ Library
 .local/bin/menu
 .local/bin/osd
 .local/bin/tile
+.local/bin/unread
 .local/bin/wallpaper
 .m17n.d
 .config/kanata
@@ -104,6 +105,7 @@ Library
 .local/bin/menu
 .local/bin/osd
 .local/bin/tile
+.local/bin/unread
 .local/bin/wallpaper
 .m17n.d
 {{ else }}
