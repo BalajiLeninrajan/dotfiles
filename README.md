@@ -298,21 +298,27 @@ Then log out and back in.
 
 ### Greeter
 
-greetd runs `dms-greeter`, which starts a second niri from `/etc/greetd/niri/`. That
-config has no `cursor` block, and niri ignores the `XCURSOR_THEME` that `dms-greeter`
-exports, so the greeter drew the stock X11 cursor. `.config/greetd/niri_overrides.kdl` puts the theme where niri reads it.
-`dms-greeter` includes `/etc/greetd/niri_overrides.kdl` by itself when the file exists,
-so the greetd config needs no edit.
+greetd starts a small niri that shows gtkgreet. It shares its stylesheet with
+gtklock, so the login and lock screens match. The greeter can't read a home folder,
+so a script copies the stylesheet, blurred wallpaper and config to `/etc/greetd`:
 
 ```sh
-sudo install -m 0644 -o root -g root \
-  ~/.config/greetd/niri_overrides.kdl /etc/greetd/niri_overrides.kdl
+sudo dnf install gtkgreet gtklock
+chezmoi apply
+sudo ~/.config/greetd/install
 ```
 
-The theme name has to match the `cursor` block in `.config/niri/config.kdl`.
+Run the last line again after changing the wallpaper or `.config/gtklock/style.css`.
+It keeps the first `config.toml` it replaces. To undo it, log in on another console
+with `Ctrl+Alt+F3` and run:
 
-`dms-greeter` is the one piece of DMS still in use. It needs quickshell, so keep both
-packages until greetd runs something else.
+```sh
+sudo cp /etc/greetd/config.toml.before-gtkgreet /etc/greetd/config.toml
+sudo systemctl restart greetd
+```
+
+On shodan that brings back `dms-greeter`, as long as dms-greeter and quickshell are
+still installed. `.config/greetd/niri_overrides.kdl` is only for `dms-greeter`.
 
 ### Zen
 

@@ -37,6 +37,7 @@ Library
 .config/walker
 .config/mako
 .config/swappy
+.config/gtklock
 .config/swaylock
 .config/waybar
 .local/share/color-schemes
@@ -88,6 +89,7 @@ Library
 .config/walker
 .config/mako
 .config/swappy
+.config/gtklock
 .config/swaylock
 .config/waybar
 .local/share/color-schemes

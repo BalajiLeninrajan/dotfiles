@@ -1,0 +1,21 @@
+#!/bin/sh
+# Copy the login screen to /etc/greetd. The greeter can't read a home folder,
+# so run this again after changing the wallpaper or the lock screen's style.
+# usage: sudo ~/.config/greetd/install
+set -eu
+
+[ "$(id -u)" = 0 ] || { echo "run it with sudo" >&2; exit 1; }
+here=$(dirname "$(realpath "$0")")
+home=$(dirname "$(dirname "$here")")
+etc=/etc/greetd
+
+niri validate -c "$here/gtkgreet.kdl"
+# Keep the first original, so running this twice can't overwrite it.
+[ -e "$etc/config.toml.before-gtkgreet" ] ||
+    cp -p "$etc/config.toml" "$etc/config.toml.before-gtkgreet"
+install -m 0644 "$home/.config/gtklock/style.css" "$etc/gtkgreet.css"
+install -m 0644 "$home/.local/state/wallpaper/lock.png" "$etc/background.png"
+install -m 0644 "$here/gtkgreet.kdl" "$etc/gtkgreet.kdl"
+install -m 0644 "$here/config.toml" "$etc/config.toml"
+restorecon -R "$etc" 2>/dev/null || true
+echo "Login screen installed. It shows at the next logout or reboot."

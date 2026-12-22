@@ -1,0 +1,7 @@
+# Installed to /etc/greetd/config.toml by ~/.config/greetd/install.
+[terminal]
+vt = 1
+
+[default_session]
+command = "niri -c /etc/greetd/gtkgreet.kdl"
+user = "greeter"
