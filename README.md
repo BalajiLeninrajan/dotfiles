@@ -262,7 +262,7 @@ command and leaves the units alone.
 
 | Key | Opens |
 |---|---|
-| `Mod+D` | Apps. Type `:` first for emoji, `\` for any Unicode character by name, `.` for the clipboard, `=` for sums |
+| `Mod+D` | Apps. Type `:` first for any Unicode character by name, `\` for emoji, `.` for the clipboard, `=` for sums |
 | `Mod+V` | Clipboard history |
 | `Mod+A` | Calculator |
 | `Mod+Semicolon` | Emoji and symbols |

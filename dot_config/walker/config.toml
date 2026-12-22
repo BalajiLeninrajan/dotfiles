@@ -16,19 +16,18 @@ hide_quick_activation = true
 default = ["desktopapplications", "calc"]
 empty = ["desktopapplications"]
 
-# Typed first in the launcher, ":" searches emoji and "." the clipboard. Walker
-# ships them the other way round.
+# Typed first in the launcher. Emoji also have their own key, Mod+Semicolon.
 [[providers.prefixes]]
 prefix = ":"
+provider = "unicode"
+
+[[providers.prefixes]]
+prefix = "\\"
 provider = "symbols"
 
 [[providers.prefixes]]
 prefix = "."
 provider = "clipboard"
-
-[[providers.prefixes]]
-prefix = "\\"
-provider = "unicode"
 
 # next and previous step through lists, down and up move by row in the emoji grid.
 [keybinds]
