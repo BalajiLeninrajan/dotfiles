@@ -322,6 +322,20 @@ sudo systemctl restart greetd
 On shodan that brings back `dms-greeter`, as long as dms-greeter and quickshell are
 still installed. `.config/greetd/niri_overrides.kdl` is only for `dms-greeter`.
 
+### Ardia
+
+The default browser on shodan. Install it from Ardia's signed repo:
+
+```sh
+sudo dnf config-manager addrepo --from-repofile=https://ardia.dev/rpm/ardia.repo
+sudo dnf install ardia
+```
+
+`.config/ardia/` holds the shortcuts carried over from Zen and a Catppuccin Mocha
+theme. The browser reads `~/.config/ardia/config.json`, but the `ardia config` command
+edits `~/.config/ardia/config/config.json`, so change the tracked file by hand.
+The window background comes from the profile colour, which is set in Ardia.
+
 ### Zen
 
 Linux only, and only the CSS. Zen Sync covers bookmarks, passwords, and extensions.

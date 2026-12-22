@@ -1,0 +1,13 @@
+{
+  "$schema": "./config.schema.json",
+  "theme": "catppuccin-mocha",
+  "settings": {
+    "shortcuts": {
+      "newTab": "cmd+o",
+      "reopenClosedTab": "cmd+shift+o",
+      "focusCommandBar": "alt+o",
+      "copyUrl": "alt+shift+y",
+      "toggleSidebar": "alt+shift+z"
+    }
+  }
+}

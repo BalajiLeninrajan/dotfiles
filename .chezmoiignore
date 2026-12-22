@@ -33,6 +33,7 @@ Library
 .gemini/config/plugins/osc7577
 .config/fcitx5
 .config/fontconfig
+.config/ardia
 .config/elephant
 .config/walker
 .config/mako
@@ -86,6 +87,7 @@ Library
 .config/environment.d
 .config/fcitx5
 .config/fontconfig
+.config/ardia
 .config/elephant
 .config/walker
 .config/mako

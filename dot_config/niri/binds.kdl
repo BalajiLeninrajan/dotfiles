@@ -142,7 +142,9 @@ binds {
 
     Mod+Return hotkey-overlay-title="Open Herdr" { spawn-sh "~/.local/bin/herdr-app"; }
     Mod+E hotkey-overlay-title="File Manager" { spawn-sh "~/.local/bin/term-app yazi"; }
-    Mod+B hotkey-overlay-title="Browser" { spawn "flatpak" "run" "app.zen_browser.zen"; }
+    // The full path skips ~/.local/bin/ardia, which is Ardia's command-line
+    // tool. Machines without Ardia get Zen.
+    Mod+B hotkey-overlay-title="Browser" { spawn-sh "if [ -x /usr/bin/ardia ]; then exec /usr/bin/ardia; else exec flatpak run app.zen_browser.zen; fi"; }
     Mod+Shift+P repeat=false hotkey-overlay-title="Toggle Display Mirroring" { spawn-sh "~/.local/bin/mirror-display"; }
 
     // Lock on AC, suspend on battery. Binding it replaces niri's built-in
