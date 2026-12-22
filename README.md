@@ -254,7 +254,7 @@ command and leaves the units alone.
 | `menu` | Every pop-up menu, drawn by fuzzel |
 | `osd` | Changes volume or brightness and shows the level through mako |
 | `wallpaper` | Sets the wallpaper and makes the blurred copy swaylock shows |
-| `calc`, `emoji-list` | Used by `menu` |
+| `calc`, `clip-list`, `emoji-list` | Used by `menu` |
 
 | Key | Opens |
 |---|---|

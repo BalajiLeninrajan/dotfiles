@@ -1,0 +1,58 @@
+#!/usr/bin/python3
+"""Print cliphist's history for fuzzel, with a thumbnail on each image.
+
+Thumbnails go in $XDG_RUNTIME_DIR, so copied pictures never reach the disk a
+second time and are gone after a reboot. Each is made once, and removed when
+its entry leaves the history.
+"""
+
+import os
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+THUMBS = Path(os.environ["XDG_RUNTIME_DIR"]) / "clip-thumbs"
+IMAGE = re.compile(rb"^(\d+)\t\[\[ binary data ([\d.]+ \w+) (\w+) (\d+)x(\d+) \]\]$")
+
+
+def thumbnail(line: bytes, path: Path) -> None:
+    data = subprocess.run(["cliphist", "decode"], input=line, capture_output=True).stdout
+    tmp = path.with_suffix(".tmp")
+    done = subprocess.run(["magick", "-", "-thumbnail", "480x270>", f"png:{tmp}"],
+                          input=data, stderr=subprocess.DEVNULL)
+    if done.returncode == 0:
+        tmp.replace(path)
+    else:
+        tmp.unlink(missing_ok=True)
+
+
+def main() -> None:
+    THUMBS.mkdir(mode=0o700, exist_ok=True)
+    lines = subprocess.run(["cliphist", "list"], capture_output=True).stdout.splitlines()
+    images = {}
+    for line in lines:
+        if m := IMAGE.match(line):
+            # The size is in the name in case a wiped history reuses the id.
+            images[line] = THUMBS / (re.sub(r"\W+", "-", b" ".join(m.groups()).decode()) + ".png")
+
+    for old in set(THUMBS.iterdir()) - set(images.values()):
+        old.unlink(missing_ok=True)
+    with ThreadPoolExecutor(4) as pool:
+        for line, path in images.items():
+            if not path.exists():
+                pool.submit(thumbnail, line, path)
+
+    out = sys.stdout.buffer
+    for line in lines:
+        if path := images.get(line):
+            entry, size, kind, width, height = (g.decode() for g in IMAGE.match(line).groups())
+            label = f"{entry}\tImage  {width} × {height}  {kind}, {size}"
+            out.write(label.encode() + b"\0icon\x1f" + bytes(path) + b"\n")
+        else:
+            out.write(line + b"\n")
+
+
+if __name__ == "__main__":
+    main()

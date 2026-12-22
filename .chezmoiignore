@@ -46,6 +46,7 @@ Library
 .local/share/applications
 .local/bin/term-app
 .local/bin/calc
+.local/bin/clip-list
 .local/bin/emoji-list
 .local/bin/menu
 .local/bin/osd
@@ -97,6 +98,7 @@ Library
 .local/share/applications
 .local/bin/term-app
 .local/bin/calc
+.local/bin/clip-list
 .local/bin/emoji-list
 .local/bin/menu
 .local/bin/osd
