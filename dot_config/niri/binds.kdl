@@ -118,7 +118,8 @@ binds {
     Mod+WheelScrollRight { focus-column-right; }
     Ctrl+Print { screenshot-screen; }
     Ctrl+XF86Launch1 { screenshot-screen; }
-    Mod+Shift+S hotkey-overlay-title="Screenshot: Draw" { spawn-sh "~/.local/bin/menu draw"; }
+    Mod+Shift+S hotkey-overlay-title="Screenshot" { screenshot; }
+    Mod+Ctrl+S hotkey-overlay-title="Screenshot: Draw" { spawn-sh "~/.local/bin/menu draw"; }
     Print { screenshot; }
     XF86Launch1 { screenshot; }
     Mod+Shift+E { quit; }

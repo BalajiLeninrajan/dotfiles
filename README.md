@@ -265,7 +265,8 @@ command and leaves the units alone.
 | `Mod+N` | Notification history. Right-click the bell for do not disturb |
 | `Mod+Y` | Wallpapers |
 | `Mod+Alt+P` | Power |
-| `Mod+Shift+S` | Screenshot to draw on |
+| `Mod+Shift+S` | Screenshot, to the clipboard and `~/Pictures/Screenshots` |
+| `Mod+Ctrl+S` | Screenshot to draw on. `Ctrl+C` copies it, `Ctrl+S` saves it |
 | `Mod+Shift+N` | Notepad |
 | `Ctrl+Shift+R` | Rename the workspace |
 
