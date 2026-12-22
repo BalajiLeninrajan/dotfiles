@@ -26,7 +26,7 @@
     "ctrl-shift-b": "mod.open:sidebar-toggle",
     "ctrl-shift-n": "space.new",
     "ctrl-shift-t": "tab.new",
-    "ctrl-shift-k": "mod.open:picker",
+    "ctrl-shift-k": "mod.open:picker-mine",
     "ctrl-shift-p": "app.palette",
     "ctrl-,": "app.settings",
     "ctrl-shift-o": "pane.split:right",

@@ -45,7 +45,7 @@ const BINDINGS = [
   ["N", "New space", "space.new"],
   ["W", "Rename space", "space.rename"],
   ["D", "Close space", "space.close"],
-  ["w", "Space picker", "mod.open", { name: "picker" }],
+  ["w", "Space picker", "mod.open", { name: "picker-mine" }],
   ["b", "Collapse or expand sidebar", "mod.open", { name: "sidebar-toggle" }],
   ["s", "Settings", "app.settings"],
   ["q", "Close window, keep terminals", "window.close"],
