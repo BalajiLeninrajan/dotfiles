@@ -1,29 +1,37 @@
+# The letters are bound in walker's config.toml. They work whichever row is
+# selected, because every action here belongs to the whole menu.
 name = "power"
 name_pretty = "Power"
 fixed_order = true
-action = "%VALUE%"
+
+[actions]
+lock = "swaylock -f"
+suspend = "systemctl suspend"
+logout = "niri msg action quit --skip-confirmation"
+reboot = "systemctl reboot"
+poweroff = "systemctl poweroff"
 
 [[entries]]
 text = "Lock"
 icon = "system-lock-screen"
-value = "swaylock -f"
+actions = { "menus:default" = "swaylock -f" }
 
 [[entries]]
 text = "Suspend"
 icon = "system-suspend"
-value = "systemctl suspend"
+actions = { "menus:default" = "systemctl suspend" }
 
 [[entries]]
 text = "Log out"
 icon = "system-log-out"
-value = "niri msg action quit --skip-confirmation"
+actions = { "menus:default" = "niri msg action quit --skip-confirmation" }
 
 [[entries]]
 text = "Restart"
 icon = "system-reboot"
-value = "systemctl reboot"
+actions = { "menus:default" = "systemctl reboot" }
 
 [[entries]]
 text = "Shut down"
 icon = "system-shutdown"
-value = "systemctl poweroff"
+actions = { "menus:default" = "systemctl poweroff" }

@@ -31,3 +31,12 @@ next = ["Down", "ctrl j"]
 previous = ["Up", "ctrl k"]
 down = ["Down", "ctrl j"]
 up = ["Up", "ctrl k"]
+
+[providers.actions]
+"menus:power" = [
+    { action = "lock", label = "lock", bind = "l" },
+    { action = "suspend", label = "suspend", bind = "s" },
+    { action = "logout", label = "log out", bind = "x" },
+    { action = "reboot", label = "restart", bind = "r" },
+    { action = "poweroff", label = "shut down", bind = "p" },
+]

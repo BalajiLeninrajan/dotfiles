@@ -268,7 +268,7 @@ command and leaves the units alone.
 | `Mod+Semicolon` | Emoji and symbols |
 | `Mod+N` | Notification history, Enter opens the chat or mail app. Right-click the bell for do not disturb |
 | `Mod+Y` | Wallpapers |
-| `Mod+Alt+P` | Power |
+| `Mod+Alt+P` | Power, then `L` lock, `S` suspend, `X` log out, `R` restart, `P` shut down |
 | `Mod+Shift+S` | Screenshot, to the clipboard and `~/Pictures/Screenshots` |
 | `Mod+Ctrl+S` | Screenshot to draw on. `Ctrl+C` copies it, `Ctrl+S` saves it |
 | `Mod+Shift+N` | Notepad |

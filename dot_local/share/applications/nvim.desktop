@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Neovim
+Comment=Opens files in Neovim, in its own Ghostty window
+# Fedora's entry is org.neovim.nvim.desktop and needs a terminal that GLib knows,
+# which Ghostty isn't. mimeapps.list points here.
+Exec=ghostty --class=com.mitchellh.ghostty.edit --gtk-single-instance=false -e nvim %F
+Icon=nvim
+Terminal=false
+NoDisplay=true
+MimeType=text/plain;text/markdown;text/x-python;text/x-shellscript;text/x-csrc;text/x-c++src;application/json;application/x-zerosize;

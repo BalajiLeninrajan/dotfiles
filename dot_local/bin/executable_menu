@@ -16,7 +16,7 @@ apps) exec walker ;;
 clipboard) exec walker -m clipboard ;;
 emoji) exec walker -m symbols ;;
 calc) exec walker -m calc ;;
-power) exec walker -m menus:power ;;
+power) exec walker --nosearch -m menus:power ;;
 wallpaper) exec walker -m menus:wallpaper ;;
 
 power-button)
