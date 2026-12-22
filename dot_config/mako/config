@@ -1,12 +1,12 @@
-# catppuccin-neu v2.0.1 toasts, minus the shadow, which mako can't draw.
+# Catppuccin Mocha, mauve accent.
 font=Adwaita Sans 11
-background-color=#2f3042
+background-color=#1e1e2e
 text-color=#cdd6f4
-border-color=#585b70
-progress-color=over #585b70
-border-size=1
-border-radius=12
-padding=12,16
+border-color=#cba6f7
+progress-color=over #45475a
+border-size=2
+border-radius=10
+padding=12,14
 margin=8
 width=360
 height=160
@@ -22,6 +22,9 @@ anchor=top-right
 on-button-left=invoke-default-action
 on-button-right=dismiss
 
+[urgency=low]
+border-color=#45475a
+
 [urgency=critical]
 border-color=#f38ba8
 default-timeout=0
@@ -34,31 +37,37 @@ history=0
 # window class is what tells them apart. Each one counts as unread in the bar.
 [desktop-entry=com.mitchellh.ghostty.discordo]
 icons=0
+border-color=#89b4fa
 format=<span color="#89b4fa">󰙯  Discord</span>\n<b>%s</b>\n%b
 on-notify=exec ~/.local/bin/unread add discord
 
 [desktop-entry=com.mitchellh.ghostty.iamb]
 icons=0
+border-color=#a6e3a1
 format=<span color="#a6e3a1">󰘨  Matrix</span>\n<b>%s</b>\n%b
 on-notify=exec ~/.local/bin/unread add matrix
 
 [app-name=iamb]
 icons=0
+border-color=#a6e3a1
 format=<span color="#a6e3a1">󰘨  Matrix</span>\n<b>%s</b>\n%b
 on-notify=exec ~/.local/bin/unread add matrix
 
 [desktop-entry=com.mitchellh.ghostty.aerc]
 icons=0
+border-color=#f9e2af
 format=<span color="#f9e2af">󰇮  Mail</span>\n<b>%s</b>\n%b
 on-notify=exec ~/.local/bin/unread add mail
 
 [app-name=Thunderbird]
 icons=0
+border-color=#f9e2af
 format=<span color="#f9e2af">󰇮  Mail</span>\n<b>%s</b>\n%b
 on-notify=exec ~/.local/bin/unread add mail
 
 [app-name=Beeper]
 icons=0
+border-color=#89dceb
 format=<span color="#89dceb">󰭹  Beeper</span>\n<b>%s</b>\n%b
 on-notify=exec ~/.local/bin/unread add beeper
 
@@ -71,6 +80,8 @@ padding=10,16
 text-alignment=center
 font=JetBrainsMono Nerd Font 12
 format=%s
+border-color=#45475a
+progress-color=over #585b70
 history=0
 
 # Dictation state, sent by walkie.
@@ -80,6 +91,7 @@ outer-margin=0,0,48
 width=260
 text-alignment=center
 format=%s
+border-color=#cba6f7
 history=0
 
 [mode=do-not-disturb]
