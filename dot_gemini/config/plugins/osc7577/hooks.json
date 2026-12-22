@@ -1,0 +1,18 @@
+{
+  "osc7577": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 -I ./report.py",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 -I ./report.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

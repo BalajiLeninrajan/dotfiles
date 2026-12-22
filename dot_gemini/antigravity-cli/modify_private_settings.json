@@ -1,0 +1,16 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* agy rewrites this file itself (trustedWorkspaces, /model, /config), so
+       only the keys below are pinned and everything else passes through.
+       They mirror dot_claude/private_settings.json.tmpl where agy has an
+       equivalent: auto mode, vim input, fullscreen, Catppuccin Mocha. */ -}}
+{{- $s := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $s = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $s = setValueAtPath "agentMode" "auto" $s -}}
+{{- $s = setValueAtPath "editorMode" "vim" $s -}}
+{{- $s = setValueAtPath "vimInsertFirst" true $s -}}
+{{- $s = setValueAtPath "altScreenMode" "always" $s -}}
+{{- $s = setValueAtPath "colorScheme" "Catppuccin Mocha" $s -}}
+{{- $s = setValueAtPath "runningLightSpeed" "fast" $s -}}
+{{- toPrettyJson $s -}}

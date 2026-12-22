@@ -1,0 +1,4 @@
+{
+  "name": "osc7577",
+  "description": "Reports agy --conversation <id> over OSC 7577 so hc can resume the session after a reboot."
+}

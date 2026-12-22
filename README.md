@@ -29,7 +29,9 @@ Linux only:
 - Flatpak apps, installed per user from Flathub by `run_onchange_after_install-flatpaks.sh`. It skips any app already installed, system-wide or per user
 - GTK 3/4 settings
 - T2 Macs only, gated on `/sys/module/apple_bce`: the libinput palm-rejection plugin, tiny-dfr Touch Bar config and resume unit, and the kanata resume unit
-- Claude Code, Codex, and Cursor share one `~/.agents` tree; the per-tool paths are symlinks into it
+- Claude Code, Codex, Cursor, and Antigravity (`agy`) share one `~/.agents` tree; the per-tool paths are symlinks into it. agy reads `~/.agents/skills` on its own, so only its rules file is linked
+- agy rewrites its `settings.json` itself, so chezmoi pins only the keys that match Claude Code (auto mode, vim input, fullscreen, Catppuccin Mocha) and leaves the rest alone
+- Both Claude Code and agy report their resume command over OSC 7577 through the `osc7577` package, so `hc` brings a session back after a reboot. Claude uses its SessionStart hook; agy uses the plugin in `~/.gemini/config/plugins/osc7577`, which has no session-end event and so never sends a clear
 
 UW student.cs login nodes, matched on a `.student.cs.uwaterloo.ca` FQDN:
 
@@ -93,14 +95,16 @@ Set the hostname to `wintermute` before the first apply, or chezmoi skips
 ```sh
 chezmoi init --apply BalajiLeninrajan/dotfiles
 herdr integration install claude
+herdr integration install antigravity-cli
 loginctl enable-linger "$USER"
 systemctl --user enable --now herdr-server.service
 ```
 
 herdr writes `~/.claude/hooks/herdr-agent-state.sh` itself, so the
 integration install is what makes the SessionStart hook in `settings.json`
-work. Linger starts the user manager at boot, so the core runs without a
-login. The unit only runs `herdr-core server start`, which is a no-op when the
+work. The antigravity-cli integration writes both its script and
+`~/.gemini/config/hooks.json`, so neither is tracked here. Linger starts
+the user manager at boot, so the core runs without a login. The unit only runs `herdr-core server start`, which is a no-op when the
 core is already up; herdr-core keeps the server in its own `hc-serve-*` unit,
 so `hc server restart` and `hc update` work the same as anywhere else.
 

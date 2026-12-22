@@ -33,6 +33,7 @@ Library
 .config/herdr-app
 .agents/skills/herdr-*
 .claude/skills/herdr-*
+.gemini/config/plugins/osc7577
 .config/fcitx5
 .config/fontconfig
 .local/share/fcitx5

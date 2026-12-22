@@ -1,8 +1,10 @@
 {{- /* osc7577 gives Claude Code a SessionStart/SessionEnd hook that reports
        its resume command to herdr over OSC 7577, so hc can bring a session
        back after a reboot. Claude Code doesn't report it itself yet. The
-       hook is in dot_claude/private_settings.json.tmpl. Reviewed at 1.0.0:
-       stdlib only, no network, writes only to the claude process's tty. */ -}}
+       hook is in dot_claude/private_settings.json.tmpl. agy's plugin in
+       dot_gemini/config/plugins/osc7577 calls `osc7577 report` the same
+       way. Reviewed at 1.0.0:
+       stdlib only, no network, writes only to the reporting program's tty. */ -}}
 {{- $student := or (hasSuffix "student.cs.uwaterloo.ca" .chezmoi.fqdnHostname) (regexMatch "^/u[0-9]+/" .chezmoi.homeDir) -}}
 {{ if not $student -}}
 #!/bin/sh
@@ -11,7 +13,7 @@ set -eu
 version=1.0.0
 
 if ! command -v uv >/dev/null 2>&1; then
-    echo "osc7577: uv is missing, so Claude sessions won't resume through hc" >&2
+    echo "osc7577: uv is missing, so Claude and agy sessions won't resume through hc" >&2
     exit 0
 fi
 
