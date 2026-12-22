@@ -15,6 +15,16 @@ hide_quick_activation = true
 default = ["desktopapplications", "calc"]
 empty = ["desktopapplications"]
 
+# Typed first in the launcher, ":" searches emoji and "." the clipboard. Walker
+# ships them the other way round.
+[[providers.prefixes]]
+prefix = ":"
+provider = "symbols"
+
+[[providers.prefixes]]
+prefix = "."
+provider = "clipboard"
+
 # next and previous step through lists, down and up move by row in the emoji grid.
 [keybinds]
 next = ["Down", "ctrl j"]
