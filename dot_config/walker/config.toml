@@ -7,6 +7,7 @@ hide_quick_activation = true
 "clipboard" = { input = "Search clipboard", list = "Clipboard is empty" }
 "calc" = { input = "Type a sum", list = "" }
 "symbols" = { input = "Search emoji and symbols", list = "Nothing found" }
+"menus:latex" = { input = "Search symbols", list = "Nothing found" }
 "menus:power" = { input = "Power", list = "Nothing found" }
 "menus:wallpaper" = { input = "Search wallpapers", list = "Nothing found" }
 "menus:notifications" = { input = "Search notifications", list = "No notifications" }
@@ -24,6 +25,10 @@ provider = "symbols"
 [[providers.prefixes]]
 prefix = "."
 provider = "clipboard"
+
+[[providers.prefixes]]
+prefix = "\\"
+provider = "menus:latex"
 
 # next and previous step through lists, down and up move by row in the emoji grid.
 [keybinds]
