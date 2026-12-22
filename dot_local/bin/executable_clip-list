@@ -1,9 +1,12 @@
 #!/usr/bin/python3
-"""Print cliphist's history for fuzzel, with a thumbnail on each image.
+"""Print cliphist's history for fuzzel, with a picture tile on every row.
 
-Thumbnails go in $XDG_RUNTIME_DIR, so copied pictures never reach the disk a
-second time and are gone after a reboot. Each is made once, and removed when
-its entry leaves the history.
+Images get a cropped thumbnail. Text, links and colors get a drawn tile of the
+same size, so the rows line up.
+
+Tiles go in $XDG_RUNTIME_DIR, so copied pictures never reach the disk a second
+time and are gone after a reboot. Each is made once, and removed when its entry
+leaves the history.
 """
 
 import os
@@ -13,31 +16,48 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-THUMBS = Path(os.environ["XDG_RUNTIME_DIR"]) / "clip-thumbs"
+TILES = Path(os.environ["XDG_RUNTIME_DIR"]) / "clip-thumbs"
+TILE = Path(__file__).with_name("tile")
 IMAGE = re.compile(rb"^(\d+)\t\[\[ binary data ([\d.]+ \w+) (\w+) (\d+)x(\d+) \]\]$")
+LINK = re.compile(r"^\w+://\S+$")
+COLOR = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
+SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="192" height="120">
+<rect width="192" height="120" rx="16" fill="{}"/>{}</svg>"""
+STROKE = '<path d="{}" fill="none" stroke="{}" stroke-width="7" stroke-linecap="round"/>'
+TEXT = SVG.format("#313244", STROKE.format("M66 42h60M66 60h60M66 78h36", "#a6adc8"))
+CHAIN = SVG.format("#313244", STROKE.format(
+    "M88 44h-10a16 16 0 0 0 0 32h10M104 44h10a16 16 0 0 1 0 32h-10M82 60h28", "#89b4fa"))
 
 
 def thumbnail(line: bytes, path: Path) -> None:
     data = subprocess.run(["cliphist", "decode"], input=line, capture_output=True).stdout
-    tmp = path.with_suffix(".tmp")
-    done = subprocess.run(["magick", "-", "-thumbnail", "480x270>", f"png:{tmp}"],
-                          input=data, stderr=subprocess.DEVNULL)
-    if done.returncode == 0:
-        tmp.replace(path)
+    subprocess.run([TILE, "-", path], input=data)
+
+
+def drawn_tile(text: str) -> Path:
+    """The tile for a text entry: its color, a link sign, or lines of text."""
+    if COLOR.match(text):
+        name, svg = f"color-{text[1:]}", SVG.format(text, "")
+    elif LINK.match(text):
+        name, svg = "link", CHAIN
     else:
-        tmp.unlink(missing_ok=True)
+        name, svg = "text", TEXT
+    path = TILES / f"{name}.svg"
+    if not path.exists():
+        path.write_text(svg)
+    return path
 
 
 def main() -> None:
-    THUMBS.mkdir(mode=0o700, exist_ok=True)
+    TILES.mkdir(mode=0o700, exist_ok=True)
     lines = subprocess.run(["cliphist", "list"], capture_output=True).stdout.splitlines()
     images = {}
     for line in lines:
         if m := IMAGE.match(line):
             # The size is in the name in case a wiped history reuses the id.
-            images[line] = THUMBS / (re.sub(r"\W+", "-", b" ".join(m.groups()).decode()) + ".png")
+            images[line] = TILES / (re.sub(r"\W+", "-", b" ".join(m.groups()).decode()) + ".png")
 
-    for old in set(THUMBS.iterdir()) - set(images.values()):
+    for old in set(TILES.glob("*.png")) - set(images.values()):
         old.unlink(missing_ok=True)
     with ThreadPoolExecutor(4) as pool:
         for line, path in images.items():
@@ -48,10 +68,10 @@ def main() -> None:
     for line in lines:
         if path := images.get(line):
             entry, size, kind, width, height = (g.decode() for g in IMAGE.match(line).groups())
-            label = f"{entry}\tImage  {width} × {height}  {kind}, {size}"
-            out.write(label.encode() + b"\0icon\x1f" + bytes(path) + b"\n")
+            line = f"{entry}\tImage   {width} × {height}   {kind}, {size}".encode()
         else:
-            out.write(line + b"\n")
+            path = drawn_tile(line.partition(b"\t")[2].decode(errors="replace").strip())
+        out.write(line + b"\0icon\x1f" + bytes(path) + b"\n")
 
 
 if __name__ == "__main__":

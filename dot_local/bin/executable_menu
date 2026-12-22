@@ -27,7 +27,7 @@ case ${1:-} in
 clipboard)
     # The tab hides cliphist's id column but keeps it in the chosen line.
     choice=$("$HOME/.local/bin/clip-list" |
-        pick '󰅇' --with-nth 2 --width 56 --lines 5 --line-height 80) || exit 0
+        pick '󰅇' --with-nth 2 --width 52 --lines 8 --line-height 42) || exit 0
     [ -n "$choice" ] || exit 0
     printf '%s' "$choice" | cliphist decode | wl-copy
     ;;
@@ -97,10 +97,14 @@ dnd-status)
 
 wallpaper)
     dir="$HOME/.local/share/backgrounds"
-    # fuzzel shows each file as its own icon.
+    tiles="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-tiles"
+    mkdir -p "$tiles"
     choice=$(find "$dir" -maxdepth 1 -type f -printf '%f\n' | sort |
-        while read -r f; do printf '%s\0icon\037%s\n' "$f" "$dir/$f"; done |
-        pick '󰸉' --minimal-lines --line-height 64 --width 36) || exit 0
+        while read -r f; do
+            [ "$tiles/$f.png" -nt "$dir/$f" ] || "$HOME/.local/bin/tile" "$dir/$f" "$tiles/$f.png"
+            printf '%s\0icon\037%s\n' "$f" "$tiles/$f.png"
+        done |
+        pick '󰸉' --minimal-lines --line-height 56 --width 36) || exit 0
     exec "$HOME/.local/bin/wallpaper" "$dir/$choice"
     ;;
 

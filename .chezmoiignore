@@ -50,6 +50,7 @@ Library
 .local/bin/emoji-list
 .local/bin/menu
 .local/bin/osd
+.local/bin/tile
 .local/bin/wallpaper
 .m17n.d
 .config/kanata
@@ -102,6 +103,7 @@ Library
 .local/bin/emoji-list
 .local/bin/menu
 .local/bin/osd
+.local/bin/tile
 .local/bin/wallpaper
 .m17n.d
 {{ else }}
