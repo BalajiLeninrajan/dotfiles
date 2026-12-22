@@ -1,21 +1,26 @@
-diff --git a/Modals/DankLauncherV2/Controller.qml b/Modals/DankLauncherV2/Controller.qml
---- a/Modals/DankLauncherV2/Controller.qml
-+++ b/Modals/DankLauncherV2/Controller.qml
-@@ -143,8 +143,12 @@ Item {
-                 performSearch();
-                 return;
+diff --git a/Modals/DLauncherV2/Controller.qml b/Modals/DLauncherV2/Controller.qml
+--- a/Modals/DLauncherV2/Controller.qml
++++ b/Modals/DLauncherV2/Controller.qml
+@@ -355,8 +355,17 @@
              }
--            if (searchQuery)
-+            if (searchQuery) {
-+                // A late plugin answer ranked first should take the selection
-+                // unless the user has already moved it.
-+                _queryDrivenSearch = selectedFlatIndex === getFirstItemIndex();
-                 performSearch();
+             if (!searchQuery)
+                 return;
+-            if (_refreshPluginResults([pluginId]))
++            // A late plugin answer ranked first should take the selection
++            // unless the user has already moved it.
++            var onFirst = selectedFlatIndex === getFirstItemIndex();
++            if (_refreshPluginResults([pluginId])) {
++                if (onFirst) {
++                    selectedFlatIndex = getFirstItemIndex();
++                    updateSelectedItem();
++                }
+                 return;
 +            }
++            _queryDrivenSearch = onFirst;
+             performSearch();
          }
-     }
- 
-@@ -1528,7 +1532,7 @@ Item {
+         function onPluginUnloaded(pluginId) {
+@@ -2504,7 +2513,7 @@
              var meta = getPluginMetadata(pluginId);
              var viewPref = getPluginViewPref(pluginId);
              var orderIdx = orderMap[pluginId];
@@ -24,10 +29,21 @@ diff --git a/Modals/DankLauncherV2/Controller.qml b/Modals/DankLauncherV2/Contro
              var priority;
              if (orderIdx !== undefined) {
                  priority = 2.6 + orderIdx * 0.01;
-diff --git a/Modals/DankLauncherV2/ItemTransformers.js b/Modals/DankLauncherV2/ItemTransformers.js
---- a/Modals/DankLauncherV2/ItemTransformers.js
-+++ b/Modals/DankLauncherV2/ItemTransformers.js
-@@ -245,6 +245,7 @@ function transformPluginItem(item, pluginId, selectLabel) {
+diff --git a/Modals/DLauncherV2/FileLauncherPreview.qml b/Modals/DLauncherV2/FileLauncherPreview.qml
+--- a/Modals/DLauncherV2/FileLauncherPreview.qml
++++ b/Modals/DLauncherV2/FileLauncherPreview.qml
+@@ -5,6 +5,7 @@
+ import qs.Services
+ import qs.DCommon.Common as DCommon
+ import qs.Modals.DLauncherV2
++import qs.Modals.DLauncherV2.Components
+ import "ControllerUtils.js" as ControllerUtils
+ 
+ Rectangle {
+diff --git a/Modals/DLauncherV2/ItemTransformers.js b/Modals/DLauncherV2/ItemTransformers.js
+--- a/Modals/DLauncherV2/ItemTransformers.js
++++ b/Modals/DLauncherV2/ItemTransformers.js
+@@ -300,6 +300,7 @@
          pluginId: pluginId,
          keywords: item.keywords || [],
          actions: item.actions || [],
@@ -35,27 +51,3 @@ diff --git a/Modals/DankLauncherV2/ItemTransformers.js b/Modals/DankLauncherV2/I
          primaryAction: item.primaryAction || {
              name: selectLabel,
              icon: "check",
-diff --git a/Modals/DankLauncherV2/SpotlightResultRow.qml b/Modals/DankLauncherV2/SpotlightResultRow.qml
---- a/Modals/DankLauncherV2/SpotlightResultRow.qml
-+++ b/Modals/DankLauncherV2/SpotlightResultRow.qml
-@@ -127,16 +127,14 @@ Rectangle {
-         anchors.left: parent.left
-         anchors.leftMargin: Theme.spacingS
-         anchors.verticalCenter: parent.verticalCenter
--        color: root.isSelected ? Theme.primaryContainer : Theme.surfaceContainerHigh
--        border.color: Theme.withAlpha(root.isSelected ? Theme.primary : Theme.outline, root.isSelected ? 0.28 : 0.12)
--        border.width: 1
-+        color: "transparent"
- 
-         AppIconRenderer {
-             anchors.centerIn: parent
--            width: 30
--            height: 30
-+            width: 34
-+            height: 34
-             iconValue: root.iconValue
--            iconSize: 30
-+            iconSize: 34
-             fallbackText: (root.item?.name?.length > 0) ? root.item.name.charAt(0).toUpperCase() : "?"
-             materialIconSizeAdjustment: 10
-         }

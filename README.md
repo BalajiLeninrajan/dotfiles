@@ -239,6 +239,10 @@ Custom binds belong in `config.kdl`, never in `dms/binds.kdl`. Niri accepts the 
 key bound in two included files without warning and picks a winner arbitrarily, so a
 key defined in one must not appear in the other.
 
+`dms/animations.kdl` is also generated, but `config.kdl` leaves it out on purpose. It
+would override the `animations` block there, which turns animations off. Changing the
+animation style in DMS settings may add the include back.
+
 ### Greeter
 
 greetd runs `dms-greeter`, which starts a second niri from `/etc/greetd/niri/`. That

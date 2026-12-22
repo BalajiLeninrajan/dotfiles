@@ -116,8 +116,8 @@
         {
           "id": "focusedWindow",
           "enabled": true,
-          "focusedWindowCompactMode": false,
-          "focusedWindowSize": 1
+          "focusedWindowSize": 1,
+          "focusedWindowShowAppName": true
         }
       ],
       "centerWidgets": [
@@ -149,11 +149,31 @@
           "trayUseInlineExpansion": false
         },
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
-        "memUsage",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
         "notificationButton",
         {
           "id": "battery",
@@ -224,7 +244,7 @@
       "islandHomeCompactTight": false,
       "islandUseOverlayLayer": false,
       "islandFloating": false,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "shadowColorMode": "primary",
       "followInterfaceStyle": true,
       "widgetFollowInterfaceStyle": true,
@@ -275,11 +295,31 @@
           "trayUseInlineExpansion": false
         },
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
-        "memUsage",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
         "notificationButton",
         {
           "id": "battery",
@@ -345,7 +385,7 @@
       "islandHomeCompactTight": false,
       "islandUseOverlayLayer": false,
       "islandFloating": false,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "shadowColorMode": "primary",
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": true,
@@ -368,7 +408,7 @@
   },
   "clipboardEnterToPaste": true,
   "frameBlurEnabled": false,
-  "configVersion": 42,
+  "configVersion": 52,
   "dockConfigs": [
     {
       "id": "dock",
@@ -387,6 +427,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -394,10 +435,12 @@
       "smartAutoHide": true,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -837,7 +880,6 @@
   "muxUseCustomCommand": false,
   "notificationCompactMode": true,
   "notificationShowTimeoutBar": true,
-  "notificationAnimationDuration": 62,
   "greeterFollowLockScreen": true,
   "interfaceStyle": "expressive",
   "density": "comfortable",
@@ -871,5 +913,10 @@
       "row": 1
     }
   ],
-  "calendarBackend": "khal"
+  "calendarBackend": "khal",
+  "motionDuration": -1,
+  "controlCenterColumns": 8,
+  "reduceMotion": false,
+  "compositorAnimationPreset": "stock",
+  "compositorAnimationSlowdown": 0.4
 }
