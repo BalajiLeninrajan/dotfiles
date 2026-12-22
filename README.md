@@ -274,6 +274,9 @@ command and leaves the units alone.
 | `Mod+Shift+N` | Notepad |
 | `Ctrl+Shift+R` | Rename the workspace |
 
+Inside a menu, `Ctrl+J` and `Ctrl+K` move down and up, and `Ctrl+O` edits a clipboard
+entry, in nvim for text and swappy for images.
+
 Wi-Fi, Bluetooth and sound settings open in GNOME Settings, from their icons in the
 bar or `Mod+Shift+Comma`.
 

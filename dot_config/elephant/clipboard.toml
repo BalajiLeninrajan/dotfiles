@@ -1,0 +1,4 @@
+# Ctrl+O. Edited text replaces the entry once nvim closes. In swappy, Ctrl+C
+# copies the result as a new entry.
+image_editor_cmd = "swappy -f '%FILE%'"
+text_editor_cmd = "ghostty --class=com.mitchellh.ghostty.clip-edit --gtk-single-instance=false -e nvim '%FILE%'"
