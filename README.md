@@ -24,7 +24,7 @@ macOS only:
 
 Linux only:
 
-- Niri, with waybar, mako, fuzzel, swaylock, swayidle, swaybg and cliphist around it. See [Desktop](#desktop)
+- Niri, with waybar, mako, Walker, swaylock, swayidle and swaybg around it. See [Desktop](#desktop)
 - qt5ct/qt6ct, and an `environment.d` entry for the session's variables
 - The wallpaper (`~/.local/share/backgrounds/`)
 - Flatpak apps, installed per user from Flathub by `run_onchange_after_install-flatpaks.sh`. It skips any app already installed, system-wide or per user
@@ -227,11 +227,13 @@ sudo systemctl enable --now system-clock-restore.service system-clock-save.timer
 ### Desktop
 
 Linux only. Small programs instead of one shell, and most of them only run while
-they're on screen. All of them are in Fedora's repos:
+they're on screen. Walker and Elephant come from
+[Terra](https://terra.fyralabs.com), the rest from Fedora:
 
 ```sh
-sudo dnf install waybar mako fuzzel swaylock swayidle swaybg cliphist \
-  mate-polkit brightnessctl playerctl grim slurp swappy wtype wl-clipboard
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+sudo dnf install walker elephant elephant-{desktopapplications,clipboard,calc,symbols,menus} \
+  qalculate waybar mako swaylock swayidle swaybg mate-polkit brightnessctl playerctl grim slurp swappy wtype wl-clipboard
 chezmoi apply
 ```
 
@@ -246,15 +248,17 @@ command and leaves the units alone.
 | mako | Notifications, plus the volume, brightness and dictation popups |
 | swaybg | Wallpaper |
 | swayidle | Locks before sleep, and blanks the screen 30 s after locking. It never locks on its own |
-| cliphist | Clipboard history |
+| walker | Draws every pop-up menu |
+| elephant | Feeds Walker apps, clipboard history, sums and emoji. Its developer put it on hold in September 2026 |
+| unread | Clears an app's unread count in the bar when its window gets focus |
 | polkit-agent | Password prompts for admin actions |
 
 | Script in `~/.local/bin` | Job |
 |---|---|
-| `menu` | Every pop-up menu, drawn by fuzzel |
+| `menu` | Opens each pop-up menu in Walker. Power, wallpaper and notifications are defined in `.config/elephant/menus/` |
 | `osd` | Changes volume or brightness and shows the level through mako |
 | `wallpaper` | Sets the wallpaper and makes the blurred copy swaylock shows |
-| `calc`, `clip-list`, `emoji-list`, `tile`, `unread` | Used by `menu` |
+| `unread` | Unread counts for chat and mail |
 
 | Key | Opens |
 |---|---|
@@ -280,7 +284,7 @@ To go back to DMS, while its packages are still installed:
 
 ```sh
 git -C ~/.local/share/chezmoi switch main
-for u in waybar mako swaybg swayidle polkit-agent cliphist; do
+for u in waybar mako swaybg swayidle polkit-agent unread elephant walker; do
   rm -f ~/.config/systemd/user/niri.service.wants/$u.service
 done
 systemctl --user add-wants niri.service dms.service

@@ -1,0 +1,2 @@
+# Copy the symbol, then type it once the menu has given focus back.
+command = 'v=$(cat); printf %s "$v" | wl-copy; sleep 0.2; wtype "$v"'

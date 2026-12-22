@@ -9,7 +9,7 @@ binds {
     Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "playerctl volume 0.03+"; }
     Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "swaylock" "-f"; }
     Mod+Alt+P hotkey-overlay-title="Power Menu" { spawn-sh "~/.local/bin/menu power"; }
-    Mod+D hotkey-overlay-title="Application Launcher" { spawn-sh "pkill -x fuzzel || fuzzel"; }
+    Mod+D hotkey-overlay-title="Application Launcher" { spawn-sh "~/.local/bin/menu apps"; }
     Mod+M hotkey-overlay-title="Task Manager" { spawn-sh "~/.local/bin/term-app btop"; }
     Mod+N hotkey-overlay-title="Notification History" { spawn-sh "~/.local/bin/menu notifications"; }
     Mod+Shift+Comma hotkey-overlay-title="Settings" { spawn "env" "XDG_CURRENT_DESKTOP=GNOME" "gnome-control-center"; }

@@ -33,7 +33,8 @@ Library
 .gemini/config/plugins/osc7577
 .config/fcitx5
 .config/fontconfig
-.config/fuzzel
+.config/elephant
+.config/walker
 .config/mako
 .config/swappy
 .config/swaylock
@@ -45,12 +46,8 @@ Library
 .local/share/fonts
 .local/share/applications
 .local/bin/term-app
-.local/bin/calc
-.local/bin/clip-list
-.local/bin/emoji-list
 .local/bin/menu
 .local/bin/osd
-.local/bin/tile
 .local/bin/unread
 .local/bin/wallpaper
 .m17n.d
@@ -87,7 +84,8 @@ Library
 .config/environment.d
 .config/fcitx5
 .config/fontconfig
-.config/fuzzel
+.config/elephant
+.config/walker
 .config/mako
 .config/swappy
 .config/swaylock
@@ -99,12 +97,8 @@ Library
 .local/share/fonts
 .local/share/applications
 .local/bin/term-app
-.local/bin/calc
-.local/bin/clip-list
-.local/bin/emoji-list
 .local/bin/menu
 .local/bin/osd
-.local/bin/tile
 .local/bin/unread
 .local/bin/wallpaper
 .m17n.d

@@ -14,3 +14,12 @@
 # plugins and per-machine monitor settings chezmoi never tracked.
 .config/environment.d/90-dms.conf
 .config/systemd/user/dms.service.d/patched-shell.conf
+
+# Replaced by Walker and Elephant.
+.config/fuzzel
+.config/systemd/user/cliphist.service
+.config/systemd/user/niri.service.wants/cliphist.service
+.local/bin/calc
+.local/bin/clip-list
+.local/bin/emoji-list
+.local/bin/tile

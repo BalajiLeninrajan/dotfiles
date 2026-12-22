@@ -1,0 +1,17 @@
+[Unit]
+Description=Walker, kept running so menus open at once
+PartOf=graphical-session.target
+After=graphical-session.target elephant.service
+Wants=elephant.service
+Requisite=graphical-session.target
+
+[Service]
+# Keeps idle memory near 20 MB. The default renderer held about 200 in a test
+# without a GPU.
+Environment=GSK_RENDERER=cairo
+ExecStart=/usr/bin/walker --gapplication-service
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=niri.service

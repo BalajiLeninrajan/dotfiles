@@ -1,0 +1,29 @@
+name = "power"
+name_pretty = "Power"
+fixed_order = true
+action = "%VALUE%"
+
+[[entries]]
+text = "Lock"
+icon = "system-lock-screen"
+value = "swaylock -f"
+
+[[entries]]
+text = "Suspend"
+icon = "system-suspend"
+value = "systemctl suspend"
+
+[[entries]]
+text = "Log out"
+icon = "system-log-out"
+value = "niri msg action quit --skip-confirmation"
+
+[[entries]]
+text = "Restart"
+icon = "system-reboot"
+value = "systemctl reboot"
+
+[[entries]]
+text = "Shut down"
+icon = "system-shutdown"
+value = "systemctl poweroff"

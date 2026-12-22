@@ -1,18 +1,6 @@
 #!/bin/sh
-# Pop-up menus, all drawn by fuzzel.
-# usage: menu clipboard|emoji|calc|power|notifications|wallpaper|workspace|...
-
-# Pressing a menu's key while one is open closes it.
-case ${1:-} in
-dnd | dnd-status | power-button | notes) ;;
-*) pkill -x fuzzel && exit 0 ;;
-esac
-
-pick() {
-    prompt=$1
-    shift
-    fuzzel --dmenu --prompt "$prompt  " --placeholder '' "$@"
-}
+# Pop-up menus, all drawn by Walker. Opening one while it is up closes it.
+# usage: menu apps|clipboard|emoji|calc|power|notifications|wallpaper|workspace|...
 
 # True when a wall adapter is plugged in, whatever this kernel calls it.
 on_ac() {
@@ -24,81 +12,33 @@ on_ac() {
 }
 
 case ${1:-} in
-clipboard)
-    # The tab hides cliphist's id column but keeps it in the chosen line.
-    choice=$("$HOME/.local/bin/clip-list" |
-        pick '󰅇' --with-nth 2 --width 52 --lines 8 --line-height 42) || exit 0
-    [ -n "$choice" ] || exit 0
-    printf '%s' "$choice" | cliphist decode | wl-copy
-    ;;
-
-emoji)
-    list="${XDG_CACHE_HOME:-$HOME/.cache}/menu-emoji.txt"
-    [ -s "$list" ] || "$HOME/.local/bin/emoji-list" >"$list" || exit 1
-    choice=$(pick '󰇲' --width 50 <"$list") || exit 0
-    char=${choice%% *}
-    printf '%s' "$char" | wl-copy
-    command -v wtype >/dev/null && wtype "$char"
-    ;;
-
-calc)
-    # Copies each answer and shows it above the prompt. Escape closes.
-    message=
-    while :; do
-        input=$(fuzzel --dmenu --prompt-only '󰃬  ' --width 36 --placeholder 'Type a sum' \
-            ${message:+--mesg "$message"}) || exit 0
-        if answer=$(timeout 2 "$HOME/.local/bin/calc" "$input" 2>/dev/null); then
-            printf '%s' "$answer" | wl-copy
-            message="$input = $answer (copied)"
-        else
-            message="Can't work out $input"
-        fi
-    done
-    ;;
-
-power)
-    choice=$(printf '%s\n' '󰌾  Lock' '󰒲  Suspend' '󰍃  Log out' \
-        '󰜉  Restart' '󰐥  Shut down' |
-        pick '󰐥' --minimal-lines --width 22) || exit 0
-    case $choice in
-    *Lock) exec swaylock -f ;;
-    *Suspend) exec systemctl suspend ;;
-    *'Log out') exec niri msg action quit --skip-confirmation ;;
-    *Restart) exec systemctl reboot ;;
-    *'Shut down') exec systemctl poweroff ;;
-    esac
-    ;;
+apps) exec walker ;;
+clipboard) exec walker -m clipboard ;;
+emoji) exec walker -m symbols ;;
+calc) exec walker -m calc ;;
+power) exec walker -m menus:power ;;
+wallpaper) exec walker -m menus:wallpaper ;;
 
 power-button)
     if on_ac; then exec swaylock -f; else exec systemctl suspend; fi
     ;;
 
 notifications)
-    # On screen first, then history, newest first. Enter goes to the chat or mail
-    # app it came from, and copies anything else.
     "$HOME/.local/bin/unread" clear
-    list=$( (makoctl list -j; makoctl history -j) | jq -sc 'add | map(
+    exec walker -m menus:notifications
+    ;;
+
+notifications-json)
+    # For elephant's notifications menu. On screen first, then history, newest first.
+    (makoctl list -j; makoctl history -j) | jq -sc 'add | map(
         ((.desktop_entry // "") + " " + (.app_name // "") | ascii_downcase) as $from
         | (if $from | test("discordo") then ["discord", "discord"]
            elif $from | test("iamb") then ["matrix", "element"]
            elif $from | test("aerc|thunderbird") then ["mail", "internet-mail"]
            elif $from | test("beeper") then ["beeper", "beeper"]
            else ["", "preferences-system-notifications"] end) as [$app, $icon]
-        | {app: $app, icon: $icon,
-           text: ([.summary, .body] | map(select(. != null and . != "")) | join(": ") | gsub("\\s+"; " "))})')
-    if [ "$list" = '[]' ]; then
-        echo 'No notifications' | pick '󰂚' --minimal-lines --width 56 >/dev/null || true
-        exit 0
-    fi
-    index=$(printf '%s' "$list" | jq -r '.[] | "\(.text)\u0000icon\u001f\(.icon)"' |
-        pick '󰂚' --index --minimal-lines --width 56 --lines 12) || exit 0
-    [ "${index:--1}" -ge 0 ] || exit 0
-    app=$(printf '%s' "$list" | jq -r ".[$index].app")
-    if [ -n "$app" ]; then
-        "$HOME/.local/bin/unread" focus "$app"
-    else
-        printf '%s' "$list" | jq -j ".[$index].text" | wl-copy
-    fi
+        | {app: $app, icon: $icon, title: (.summary // ""),
+           body: (.body // "" | gsub("\\s+"; " "))})'
     ;;
 
 dnd)
@@ -115,21 +55,9 @@ dnd-status)
     fi
     ;;
 
-wallpaper)
-    dir="$HOME/.local/share/backgrounds"
-    tiles="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-tiles"
-    mkdir -p "$tiles"
-    choice=$(find "$dir" -maxdepth 1 -type f -printf '%f\n' | sort |
-        while read -r f; do
-            [ "$tiles/$f.png" -nt "$dir/$f" ] || "$HOME/.local/bin/tile" "$dir/$f" "$tiles/$f.png"
-            printf '%s\0icon\037%s\n' "$f" "$tiles/$f.png"
-        done |
-        pick '󰸉' --minimal-lines --line-height 56 --width 36) || exit 0
-    exec "$HOME/.local/bin/wallpaper" "$dir/$choice"
-    ;;
-
 workspace)
-    name=$(fuzzel --dmenu --prompt-only '󰏫  ' --placeholder 'New name, or - to clear it' --width 30) || exit 0
+    name=$(walker --dmenu --inputonly --height 1 -p 'New name, or - to clear it') || exit 0
+    [ -n "$name" ] || exit 0
     if [ "$name" = - ]; then
         exec niri msg action unset-workspace-name
     fi
@@ -147,7 +75,7 @@ draw)
     ;;
 
 *)
-    echo 'usage: menu clipboard|emoji|calc|power|power-button|notifications|dnd|dnd-status|wallpaper|workspace|notes|draw' >&2
+    echo 'usage: menu apps|clipboard|emoji|calc|power|power-button|notifications|dnd|dnd-status|wallpaper|workspace|notes|draw' >&2
     exit 2
     ;;
 esac

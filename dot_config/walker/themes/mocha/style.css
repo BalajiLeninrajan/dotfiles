@@ -1,0 +1,60 @@
+/* Catppuccin Mocha, mauve accent. Layouts come from Walker's default theme. */
+@define-color base #1e1e2e;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color overlay0 #6c7086;
+@define-color subtext0 #a6adc8;
+@define-color text #cdd6f4;
+@define-color mauve #cba6f7;
+@define-color red #f38ba8;
+
+* {
+  all: unset;
+  font-family: "Adwaita Sans", "JetBrainsMono Nerd Font";
+  font-size: 15px;
+  color: @text;
+}
+
+.normal-icons { -gtk-icon-size: 20px; }
+.large-icons { -gtk-icon-size: 28px; }
+.preview .large-icons { -gtk-icon-size: 64px; }
+scrollbar { opacity: 0; }
+
+.box-wrapper {
+  background: @base;
+  border: 1px solid @surface1;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.input {
+  padding: 8px 10px;
+  caret-color: @mauve;
+  font-size: 17px;
+}
+.input placeholder { color: @overlay0; font-size: 17px; }
+.input selection { background: @surface1; }
+
+.item-box { border-radius: 8px; padding: 8px 10px; }
+child:selected .item-box,
+row:selected .item-box { background: @surface0; }
+.item-subtext { font-size: 12px; color: @overlay0; }
+.item-image-text { font-size: 24px; }
+.calc .item-text { font-size: 22px; }
+.symbols .item-image { font-size: 24px; }
+
+.placeholder, .elephant-hint { color: @overlay0; }
+.preview { border: 1px solid @surface0; border-radius: 8px; }
+.preview-content { padding: 10px; }
+
+.keybinds { border-top: 1px solid @surface0; padding-top: 10px; }
+.keybind-bind, .keybind-label { font-size: 12px; color: @overlay0; }
+.keybind-button:hover label { color: @text; }
+
+popover {
+  background: @base;
+  border: 1px solid @surface1;
+  border-radius: 10px;
+  padding: 8px;
+}
+.error { padding: 10px; color: @red; }

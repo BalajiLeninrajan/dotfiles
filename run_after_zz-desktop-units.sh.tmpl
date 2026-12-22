@@ -10,7 +10,9 @@ set -eu
 command -v niri >/dev/null 2>&1 || exit 0
 
 missing=
-for p in waybar mako fuzzel swaylock swayidle swaybg cliphist mate-polkit \
+for p in waybar mako swaylock swayidle swaybg mate-polkit walker elephant \
+    elephant-desktopapplications elephant-clipboard elephant-calc elephant-symbols \
+    elephant-menus qalculate \
     brightnessctl playerctl grim slurp swappy wtype wl-clipboard; do
     rpm -q "$p" >/dev/null 2>&1 || missing="$missing $p"
 done
@@ -21,14 +23,14 @@ if [ -n "$missing" ]; then
 fi
 
 wants="$HOME/.config/systemd/user/niri.service.wants"
-[ -L "$wants/unread.service" ] && [ ! -L "$wants/dms.service" ] && exit 0
+[ -L "$wants/walker.service" ] && [ ! -L "$wants/dms.service" ] && exit 0
 
 systemctl --user daemon-reload
 for old in dms dsearch; do
     systemctl --user disable "$old.service" 2>/dev/null || true
 done
 systemctl --user add-wants niri.service waybar.service mako.service swaybg.service \
-    swayidle.service polkit-agent.service cliphist.service unread.service
+    swayidle.service polkit-agent.service unread.service elephant.service walker.service
 echo "desktop: DMS is off from the next login. Log out and back in to switch."
 {{ else -}}
 #!/bin/sh
