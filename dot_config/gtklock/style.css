@@ -42,8 +42,13 @@ window #date-label, window.focused:not(.hidden) #date-label {
 }
 #info-box { margin-bottom: 26px; }
 #body { margin-top: 26px; }
+/* As much space below the field as the clock takes above it, so the field and
+   not the whole block lands in the middle of the screen. */
+#window-box { padding-bottom: 145px; }
+#window { padding-bottom: 116px; }
 
-/* The label and the entry are two widgets 5px apart, drawn as one field. */
+/* The label, the entry and the button are separate widgets, drawn as one field.
+   Shadows without blur fill the gaps. The button takes the last 104px. */
 #input-label, #body > box > box:first-child > label {
     background: @surface0;
     border-radius: 12px 0 0 12px;
@@ -54,7 +59,8 @@ window #date-label, window.focused:not(.hidden) #date-label {
 entry {
     background: @surface0;
     border: none;
-    border-radius: 0 12px 12px 0;
+    border-radius: 0;
+    margin-right: 104px;
     box-shadow: -5px 0 0 @surface0;
     outline: none;
     min-height: 48px;
@@ -71,13 +77,15 @@ entry image:hover { color: @text; }
 combobox { margin-top: 5px; min-width: 489px; }
 combobox entry {
     border-radius: 12px 0 0 12px;
+    margin: 0;
     box-shadow: none;
     min-height: 40px;
-    padding-left: 18px;
+    padding: 0 8px 0 18px;
     font-size: 15px;
     color: @subtext0;
 }
 combobox button.combo {
+    min-width: 0;
     background: @surface0;
     border-radius: 0 12px 12px 0;
     min-height: 40px;
@@ -86,28 +94,46 @@ combobox button.combo {
 }
 combobox arrow { color: @subtext0; }
 
+/* Lifted out of its own row into the right end of the field. The two margins
+   cancel out, which leaves the row 40px tall for the error text. */
 button {
     background: @surface0;
     border: none;
-    border-radius: 12px;
     box-shadow: none;
+    border-radius: 9px;
     outline: none;
     min-height: 40px;
-    margin-top: 9px;
-    padding: 0 22px;
+    min-width: 76px;
+    margin: -49px 4px 49px 0;
+    padding: 0 10px;
 }
+/* With the session picker in between, the field is one row further up. */
+#command-selector + box > button { margin-top: -99px; margin-bottom: 99px; }
+/* Cancel only goes back to the username. */
+#body > box > box > button:not(.suggested-action) {
+    min-width: 0;
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+    opacity: 0;
+}
+#body > box > box > button:not(.suggested-action) label { font-size: 0; }
 button label { font-weight: 600; color: @text; }
 button:hover, button:focus { background: @surface1; }
-button.suggested-action { background: @mauve; }
+button.suggested-action {
+    background: @mauve;
+    box-shadow: 0 0 0 4px @surface0, -13px 0 0 4px @surface0;
+}
 button.suggested-action label { color: @crust; }
 button.suggested-action:hover, button.suggested-action:focus { background: @lavender; }
 
-#error-label, #warning-label { margin: 9px 10px 0 0; font-weight: 500; color: @red; }
+#error-label { margin-right: -101px; }
+#error-label, #warning-label { margin-top: 8px; font-weight: 500; color: @red; }
 /* gtkgreet hardcodes its error to pure red. On crust it's at least readable. */
 #body > box > box:last-child > label {
     background: @crust;
     border-radius: 12px;
-    margin-top: 9px;
-    padding: 0 16px;
+    margin: 8px -101px 0 0;
+    padding: 0 8px;
     font-weight: 500;
 }
