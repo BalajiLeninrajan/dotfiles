@@ -251,6 +251,7 @@ command and leaves the units alone.
 | walker | Draws every pop-up menu |
 | elephant | Feeds Walker apps, clipboard history, sums and emoji. Its developer put it on hold in September 2026 |
 | unread | Clears an app's unread count in the bar when its window gets focus |
+| wifi-login | Notifies when a network wants a login, like hotel Wi-Fi. Click it to open the login page |
 | polkit-agent | Password prompts for admin actions |
 
 | Script in `~/.local/bin` | Job |
@@ -260,6 +261,7 @@ command and leaves the units alone.
 | `wallpaper` | Sets the wallpaper and makes the blurred copy the lock screen shows |
 | `lock` | Locks with gtklock, or with swaylock if that fails. Returns once the screen is locked |
 | `unread` | Unread counts for chat and mail |
+| `wifi-login` | `wifi-login open` opens the network login page by hand |
 
 | Key | Opens |
 |---|---|
@@ -288,7 +290,7 @@ To go back to DMS, while its packages are still installed:
 
 ```sh
 git -C ~/.local/share/chezmoi switch main
-for u in waybar mako swaybg swayidle polkit-agent unread elephant walker; do
+for u in waybar mako swaybg swayidle polkit-agent unread elephant walker wifi-login; do
   rm -f ~/.config/systemd/user/niri.service.wants/$u.service
 done
 systemctl --user add-wants niri.service dms.service

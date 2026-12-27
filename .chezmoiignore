@@ -53,6 +53,7 @@ Library
 .local/bin/osd
 .local/bin/unread
 .local/bin/wallpaper
+.local/bin/wifi-login
 .m17n.d
 .config/kanata
 .config/libinput
@@ -107,6 +108,7 @@ Library
 .local/bin/osd
 .local/bin/unread
 .local/bin/wallpaper
+.local/bin/wifi-login
 .m17n.d
 {{ else }}
 .bash_profile

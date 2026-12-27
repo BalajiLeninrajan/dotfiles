@@ -1,0 +1,60 @@
+#!/bin/sh
+# Notify when a network wants a login, like hotel or airport Wi-Fi. Clicking the
+# notification opens the login page in the default browser. NetworkManager does
+# the checking; it goes away by itself once the network is online.
+# usage: wifi-login watch | open
+set -eu
+
+id_file="$XDG_RUNTIME_DIR/wifi-login.id"
+
+open_page() {
+    # Plain HTTP, so the network can redirect it to its login page. The scope
+    # keeps the browser alive if this service restarts.
+    systemd-run --user --scope --quiet --collect xdg-open http://neverssl.com/ >/dev/null 2>&1 &
+}
+
+# notify-send prints the notification's id, then "default" if it is clicked.
+prompt() {
+    name=$(nmcli -t -f NAME connection show --active 2>/dev/null | head -n 1)
+    notify-send -a wifi-login -i network-wireless -t 0 -p -A default=Open \
+        "Log in to ${name:-this network}" "Click to open the login page" |
+        while read -r line; do
+            case $line in
+            default) open_page ;;
+            *) echo "$line" >"$id_file" ;;
+            esac
+        done
+    rm -f "$id_file"
+}
+
+dismiss() {
+    [ -s "$id_file" ] || return 0
+    makoctl dismiss -n "$(cat "$id_file")" || true
+}
+
+# NetworkManager's states: 1 none, 2 login needed, 3 limited, 4 full.
+handle() {
+    case $1 in
+    2) [ -e "$id_file" ] || { : >"$id_file"; prompt & } ;;
+    *) dismiss ;;
+    esac
+}
+
+case ${1:-} in
+watch)
+    dismiss
+    rm -f "$id_file"
+    [ "$(nmcli networking connectivity)" = portal ] && handle 2
+    gdbus monitor --system --dest org.freedesktop.NetworkManager \
+        --object-path /org/freedesktop/NetworkManager |
+        while read -r line; do
+            state=$(printf '%s\n' "$line" | sed -n "s/.*'Connectivity': <uint32 \([0-9]\)>.*/\1/p")
+            [ -z "$state" ] || handle "$state"
+        done
+    ;;
+open) open_page ;;
+*)
+    echo "usage: wifi-login watch | open" >&2
+    exit 1
+    ;;
+esac

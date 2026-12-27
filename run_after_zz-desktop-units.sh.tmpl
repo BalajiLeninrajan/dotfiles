@@ -23,15 +23,16 @@ if [ -n "$missing" ]; then
 fi
 
 wants="$HOME/.config/systemd/user/niri.service.wants"
-[ -L "$wants/walker.service" ] && [ ! -L "$wants/dms.service" ] && exit 0
+[ -L "$wants/wifi-login.service" ] && [ ! -L "$wants/dms.service" ] && exit 0
 
 systemctl --user daemon-reload
 for old in dms dsearch; do
     systemctl --user disable "$old.service" 2>/dev/null || true
 done
 systemctl --user add-wants niri.service waybar.service mako.service swaybg.service \
-    swayidle.service polkit-agent.service unread.service elephant.service walker.service
-echo "desktop: DMS is off from the next login. Log out and back in to switch."
+    swayidle.service polkit-agent.service unread.service elephant.service walker.service \
+    wifi-login.service
+echo "desktop: units added. Log out and back in to start them."
 {{ else -}}
 #!/bin/sh
 exit 0

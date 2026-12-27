@@ -1,0 +1,13 @@
+[Unit]
+Description=Notify when a network needs a login
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/wifi-login watch
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=niri.service
