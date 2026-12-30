@@ -272,8 +272,11 @@ command and leaves the units alone.
 | `Mod+Shift+N` | Notepad |
 | `Ctrl+Shift+R` | Rename the workspace |
 
+Inside a menu, `Ctrl+N` and `Ctrl+P` move down and up. `Ctrl+K` lists what else you can do
+with the selected item.
+
 Switchblade is [my fork](https://github.com/BalajiLeninrajan/switchblade/tree/balaji/mocha),
-which adds the Mocha theme and draws Fedora's emoji font. Its CI builds and tests each
+which adds the Mocha theme, `Ctrl+N` and `Ctrl+P`, and draws Fedora's emoji font. Its CI builds and tests each
 push to `balaji/mocha` and publishes a release. `.chezmoiexternal.toml.tmpl` pins the one to
 install, so change the URL and checksum there to update.
 
