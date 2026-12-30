@@ -1,4 +1,5 @@
 # `menu power` opens Switchblade on "power menu", which lists these in order.
+# While that list is up, typing a key runs its command with no confirmation.
 schema = 1
 slug = "power"
 title = "Power Menu"
@@ -9,30 +10,35 @@ exec = true
 
 [[commands]]
 name = "lock"
+key = "l"
 title = "Lock"
 mode = "silent"
 argv = ["{{ .chezmoi.homeDir }}/.local/bin/lock"]
 
 [[commands]]
 name = "suspend"
+key = "s"
 title = "Suspend"
 mode = "silent"
 argv = ["/usr/bin/systemctl", "suspend"]
 
 [[commands]]
 name = "logout"
+key = "x"
 title = "Log Out"
 mode = "silent"
 argv = ["/usr/bin/niri", "msg", "action", "quit", "--skip-confirmation"]
 
 [[commands]]
 name = "reboot"
+key = "r"
 title = "Restart"
 mode = "silent"
 argv = ["/usr/bin/systemctl", "reboot"]
 
 [[commands]]
 name = "poweroff"
+key = "p"
 title = "Shut Down"
 mode = "silent"
 argv = ["/usr/bin/systemctl", "poweroff"]

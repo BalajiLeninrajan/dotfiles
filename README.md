@@ -266,18 +266,19 @@ command and leaves the units alone.
 | `Mod+A` | The same panel, for sums |
 | `Mod+Semicolon` | Emoji |
 | `Mod+N` | Notification history, Enter opens the chat or mail app. Right-click the bell for do not disturb |
-| `Mod+Alt+P` | Lock, suspend, log out, restart, shut down |
+| `Mod+Alt+P` | Power menu. Then `L` locks, `S` suspends, `X` logs out, `R` restarts, `P` shuts down |
 | `Mod+Shift+S` | Screenshot, to the clipboard and `~/Pictures/Screenshots` |
 | `Mod+Ctrl+S` | Screenshot to draw on. `Ctrl+C` copies it, `Ctrl+S` saves it |
 | `Mod+Shift+N` | Notepad |
 | `Ctrl+Shift+R` | Rename the workspace |
 
-Inside a menu, `Ctrl+N` and `Ctrl+P` move down and up. `Ctrl+K` lists what else you can do
+Inside a menu, `Ctrl+N` and `Ctrl+P` move down and up, and `Tab` fills in the greyed-out
+completion. `Ctrl+K` lists what else you can do
 with the selected item.
 
 Switchblade is [my fork](https://github.com/BalajiLeninrajan/switchblade/tree/balaji/mocha),
-which adds the Mocha theme, `Ctrl+N` and `Ctrl+P`, and draws Fedora's emoji font. Its CI builds and tests each
-push to `balaji/mocha` and publishes a release. `.chezmoiexternal.toml.tmpl` pins the one to
+which adds the Mocha theme and those keys, and draws Fedora's emoji font. Its CI builds and
+tests each push to `balaji/mocha` and publishes a release. `.chezmoiexternal.toml.tmpl` pins the one to
 install, so change the URL and checksum there to update.
 
 Wi-Fi, Bluetooth and sound settings open in GNOME Settings, from their icons in the
