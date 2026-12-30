@@ -277,9 +277,6 @@ which adds the Mocha theme and draws Fedora's emoji font. Its CI builds and test
 push to `balaji/mocha` and publishes a release. `.chezmoiexternal.toml.tmpl` pins the one to
 install, so change the URL and checksum there to update.
 
-Walker and Elephant drew the menus before. Their config is still here and their units are
-off. To run them again: `systemctl --user start elephant walker`.
-
 Wi-Fi, Bluetooth and sound settings open in GNOME Settings, from their icons in the
 bar or `Mod+Shift+Comma`.
 

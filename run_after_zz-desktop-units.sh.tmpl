@@ -21,10 +21,10 @@ if [ -n "$missing" ]; then
 fi
 
 wants="$HOME/.config/systemd/user/niri.service.wants"
-[ -L "$wants/switchblade.service" ] && [ ! -L "$wants/walker.service" ] && [ ! -L "$wants/dms.service" ] && exit 0
+[ -L "$wants/switchblade.service" ] && [ ! -L "$wants/dms.service" ] && exit 0
 
 systemctl --user daemon-reload
-for old in dms dsearch walker elephant; do
+for old in dms dsearch; do
     systemctl --user disable "$old.service" 2>/dev/null || true
 done
 systemctl --user add-wants niri.service waybar.service mako.service swaybg.service \
