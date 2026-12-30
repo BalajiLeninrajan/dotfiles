@@ -46,7 +46,8 @@ watch)
     ;;
 bar)
     # Prints Pango markup, one colored count per app with something unread.
-    for app in 'discord 󰙯 #89b4fa' 'matrix 󰘨 #a6e3a1' 'mail 󰇮 #f9e2af' 'beeper 󰭹 #89dceb'; do
+    set -f # keeps Matrix's [m] from globbing
+    for app in 'discord 󰙯 #89b4fa' 'matrix [m] #a6e3a1' 'mail 󰇮 #f9e2af' 'beeper 󰭹 #89dceb'; do
         set -- $app
         [ -e "$dir/$1" ] || continue
         printf "<span color='%s'><b>%s %s</b></span>  " "$3" "$2" "$(wc -l <"$dir/$1")"

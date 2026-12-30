@@ -44,13 +44,13 @@ on-notify=exec ~/.local/bin/unread add discord
 [desktop-entry=com.mitchellh.ghostty.iamb]
 icons=0
 border-color=#a6e3a1
-format=<span color="#a6e3a1">󰘨  Matrix</span>\n<b>%s</b>\n%b
+format=<span color="#a6e3a1">[m]  Matrix</span>\n<b>%s</b>\n%b
 on-notify=exec ~/.local/bin/unread add matrix
 
 [app-name=iamb]
 icons=0
 border-color=#a6e3a1
-format=<span color="#a6e3a1">󰘨  Matrix</span>\n<b>%s</b>\n%b
+format=<span color="#a6e3a1">[m]  Matrix</span>\n<b>%s</b>\n%b
 on-notify=exec ~/.local/bin/unread add matrix
 
 [desktop-entry=com.mitchellh.ghostty.aerc]
