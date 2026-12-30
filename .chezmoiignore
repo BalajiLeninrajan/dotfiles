@@ -34,6 +34,7 @@ Library
 .config/fcitx5
 .config/fontconfig
 .config/ardia
+.config/ardia-userscripts
 .config/elephant
 .config/walker
 .config/mako
@@ -89,6 +90,7 @@ Library
 .config/fcitx5
 .config/fontconfig
 .config/ardia
+.config/ardia-userscripts
 .config/elephant
 .config/walker
 .config/mako

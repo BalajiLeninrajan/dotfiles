@@ -338,6 +338,16 @@ theme. The browser reads `~/.config/ardia/config.json`, but the `ardia config` c
 edits `~/.config/ardia/config/config.json`, so change the tracked file by hand.
 The window background comes from the profile colour, which is set in Ardia.
 
+YouTube sends Ardia AV1, which shodan's GPU can't decode, so video stutters. This
+userscript makes it send VP9 instead. With Ardia open, install it once, and again after
+editing it. Without `--data-dir`, the command installs to a folder the browser doesn't
+read:
+
+```sh
+ardia scripts install --data-dir ~/.local/share/ardia-gpui \
+  ~/.config/ardia-userscripts/youtube-no-av1.user.js
+```
+
 ### Zen
 
 Linux only, and only the CSS. Zen Sync covers bookmarks, passwords, and extensions.
