@@ -1,0 +1,9 @@
+{{ if and (eq .chezmoi.os "linux") (eq .chezmoi.arch "amd64") -}}
+# The Mocha fork of Switchblade, built by its own CI. To update, take both lines from
+# https://github.com/BalajiLeninrajan/switchblade/releases, then restart switchblade.service.
+[".local/bin/switchblade"]
+    type = "file"
+    executable = true
+    url = "https://github.com/BalajiLeninrajan/switchblade/releases/download/mocha-0.1.14-4/switchblade-linux-x64"
+    checksum.sha256 = "cdd424518bdf53b7bd18dd7e83a704cad6dc134e2f32f70469d2e66b462d03f3"
+{{ end -}}

@@ -24,7 +24,7 @@ macOS only:
 
 Linux only:
 
-- Niri, with waybar, mako, Walker, gtklock, swayidle and swaybg around it. See [Desktop](#desktop)
+- Niri, with waybar, mako, Switchblade, gtklock, swayidle and swaybg around it. See [Desktop](#desktop)
 - qt5ct/qt6ct, and an `environment.d` entry for the session's variables
 - The wallpaper (`~/.local/share/backgrounds/`)
 - Flatpak apps, installed per user from Flathub by `run_onchange_after_install-flatpaks.sh`. It skips any app already installed, system-wide or per user
@@ -227,13 +227,10 @@ sudo systemctl enable --now system-clock-restore.service system-clock-save.timer
 ### Desktop
 
 Linux only. Small programs instead of one shell, and most of them only run while
-they're on screen. Walker and Elephant come from
-[Terra](https://terra.fyralabs.com), the rest from Fedora:
+they're on screen:
 
 ```sh
-sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
-sudo dnf install walker elephant elephant-{desktopapplications,clipboard,calc,symbols,unicode,menus} \
-  qalculate waybar mako gtklock swaylock swayidle swaybg mate-polkit brightnessctl playerctl grim slurp swappy wtype wl-clipboard
+sudo dnf install jq waybar mako gtklock swaylock swayidle swaybg mate-polkit brightnessctl playerctl grim slurp swappy wtype wl-clipboard
 chezmoi apply
 ```
 
@@ -248,15 +245,14 @@ command and leaves the units alone.
 | mako | Notifications, plus the volume, brightness and dictation popups |
 | swaybg | Wallpaper |
 | swayidle | Locks before sleep, and blanks the screen 30 s after locking. It never locks on its own |
-| walker | Draws every pop-up menu |
-| elephant | Feeds Walker apps, clipboard history, sums and emoji. Its developer put it on hold in September 2026 |
+| switchblade | Draws every pop-up menu, and keeps the clipboard history |
 | unread | Clears an app's unread count in the bar when its window gets focus |
 | wifi-login | Notifies when a network wants a login, like hotel Wi-Fi. Click it to open the login page |
 | polkit-agent | Password prompts for admin actions |
 
 | Script in `~/.local/bin` | Job |
 |---|---|
-| `menu` | Opens each pop-up menu in Walker. Power, wallpaper and notifications are defined in `.config/elephant/menus/` |
+| `menu` | Opens each pop-up menu in Switchblade. Power and rename are commands in `.config/switchblade/extensions/`. `menu` writes the notifications there each time you open them |
 | `osd` | Changes volume or brightness and shows the level through mako |
 | `wallpaper` | Sets the wallpaper and makes the blurred copy the lock screen shows |
 | `lock` | Locks with gtklock, or with swaylock if that fails. Returns once the screen is locked |
@@ -265,20 +261,24 @@ command and leaves the units alone.
 
 | Key | Opens |
 |---|---|
-| `Mod+D` | Apps. Type `:` first for emoji, `\` for any Unicode character by name, `.` for the clipboard, `=` for sums |
+| `Mod+D` | Apps, files and sums |
 | `Mod+V` | Clipboard history |
-| `Mod+A` | Calculator |
-| `Mod+Semicolon` | Emoji and symbols |
+| `Mod+A` | The same panel, for sums |
+| `Mod+Semicolon` | Emoji |
 | `Mod+N` | Notification history, Enter opens the chat or mail app. Right-click the bell for do not disturb |
-| `Mod+Y` | Wallpapers |
-| `Mod+Alt+P` | Power, then `L` lock, `S` suspend, `X` log out, `R` restart, `P` shut down |
+| `Mod+Alt+P` | Lock, suspend, log out, restart, shut down |
 | `Mod+Shift+S` | Screenshot, to the clipboard and `~/Pictures/Screenshots` |
 | `Mod+Ctrl+S` | Screenshot to draw on. `Ctrl+C` copies it, `Ctrl+S` saves it |
 | `Mod+Shift+N` | Notepad |
 | `Ctrl+Shift+R` | Rename the workspace |
 
-Inside a menu, `Ctrl+J` and `Ctrl+K` move down and up, and `Ctrl+O` edits a clipboard
-entry, in nvim for text and swappy for images.
+Switchblade is [my fork](https://github.com/BalajiLeninrajan/switchblade/tree/balaji/mocha),
+which adds the Mocha theme and draws Fedora's emoji font. Its CI builds and tests each
+push to `balaji/mocha` and publishes a release. `.chezmoiexternal.toml.tmpl` pins the one to
+install, so change the URL and checksum there to update.
+
+Walker and Elephant drew the menus before. Their config is still here and their units are
+off. To run them again: `systemctl --user start elephant walker`.
 
 Wi-Fi, Bluetooth and sound settings open in GNOME Settings, from their icons in the
 bar or `Mod+Shift+Comma`.
@@ -290,7 +290,7 @@ To go back to DMS, while its packages are still installed:
 
 ```sh
 git -C ~/.local/share/chezmoi switch main
-for u in waybar mako swaybg swayidle polkit-agent unread elephant walker wifi-login; do
+for u in waybar mako swaybg swayidle polkit-agent unread switchblade wifi-login; do
   rm -f ~/.config/systemd/user/niri.service.wants/$u.service
 done
 systemctl --user add-wants niri.service dms.service

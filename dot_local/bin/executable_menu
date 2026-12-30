@@ -1,6 +1,6 @@
 #!/bin/sh
-# Pop-up menus, all drawn by Walker. Opening one while it is up closes it.
-# usage: menu apps|clipboard|emoji|calc|power|notifications|wallpaper|workspace|...
+# Pop-up menus, all drawn by Switchblade. Opening one while it is up closes it.
+# usage: menu apps|clipboard|emoji|calc|power|notifications|workspace|...
 
 # True when a wall adapter is plugged in, whatever this kernel calls it.
 on_ac() {
@@ -11,34 +11,73 @@ on_ac() {
     return 1
 }
 
+sb="$HOME/.local/bin/switchblade"
+packs="$HOME/.config/switchblade/extensions"
+
+# Always go through ctl. `--toggle` and bare links start a second Switchblade when
+# the running one is slow to answer, and that one takes over its socket.
+visible() { "$sb" ctl status 2>/dev/null | jq -e .data.visible >/dev/null; }
+
+# Close the panel if it is up, otherwise open it on a switchblade:// link.
+open_on() {
+    if visible; then "$sb" ctl hide >/dev/null; else "$sb" ctl open "switchblade://$1" >/dev/null; fi
+}
+
 case ${1:-} in
-apps) exec walker ;;
-clipboard) exec walker -m clipboard ;;
-emoji) exec walker -m symbols ;;
-calc) exec walker -m calc ;;
-power) exec walker --nosearch -m menus:power ;;
-wallpaper) exec walker -m menus:wallpaper ;;
+apps | calc) open_on search ;;
+clipboard) open_on mode/clipboard ;;
+emoji) open_on mode/emoji ;;
+power) open_on 'search?q=power%20menu' ;;
 
 power-button)
     if on_ac; then exec "$HOME/.local/bin/lock"; else exec systemctl suspend; fi
     ;;
 
 notifications)
+    # Switchblade can't list live data, but it rereads its commands whenever it
+    # opens. So write each notification as a command, and drop them once the
+    # panel closes, to keep them out of other searches.
     "$HOME/.local/bin/unread" clear
-    exec walker -m menus:notifications
+    if visible; then exec "$sb" ctl hide >/dev/null; fi
+    umask 077
+    pack="$packs/notifications"
+    mkdir -p "$pack"
+    "$0" notifications-json >"$XDG_RUNTIME_DIR/notifications.json"
+    jq -r --arg bin "$HOME/.local/bin" '
+        def line: gsub("[[:cntrl:]]+"; " ") | .[:160] | @json;
+        "schema = 1", "slug = \"notifications\"", "title = \"Notifications\"", "icon = \"bubble.left\"",
+        "[capabilities]", "exec = true", "sensitive = true",
+        (if length == 0 then
+            "[[commands]]", "name = \"none\"", "title = \"No notifications\"", "mode = \"silent\"", "argv = [\"/usr/bin/true\"]"
+        else
+            to_entries[] | "[[commands]]", "name = \"n\(.key)\"",
+            "title = \([.value.title, .value.body] | map(select(. != "")) | join(" · ") | line)", "mode = \"silent\"",
+            "argv = \([$bin + "/menu", "notification", (.key | tostring)] | @json)"
+        end)' "$XDG_RUNTIME_DIR/notifications.json" >"$pack/switchblade.toml"
+    "$sb" ctl open 'switchblade://search?q=notifications' >/dev/null
+    sleep 1
+    while visible; do sleep 1; done
+    rm -f "$pack/switchblade.toml"
+    ;;
+
+notification)
+    # Go to the chat or mail app it came from, and copy anything else.
+    n=$(jq -c ".[${2:?}]" "$XDG_RUNTIME_DIR/notifications.json")
+    app=$(printf %s "$n" | jq -r .app)
+    if [ -n "$app" ]; then exec "$HOME/.local/bin/unread" focus "$app"; fi
+    printf %s "$n" | jq -j '"\(.title): \(.body)"' | wl-copy
     ;;
 
 notifications-json)
-    # For elephant's notifications menu. On screen first, then history, newest first.
+    # On screen first, then history, newest first.
     (makoctl list -j; makoctl history -j) | jq -sc 'add | map(
         ((.desktop_entry // "") + " " + (.app_name // "") | ascii_downcase) as $from
-        | (if $from | test("discordo") then ["discord", "discord"]
-           elif $from | test("iamb") then ["matrix", "element"]
-           elif $from | test("aerc|thunderbird") then ["mail", "internet-mail"]
-           elif $from | test("beeper") then ["beeper", "beeper"]
-           else ["", "preferences-system-notifications"] end) as [$app, $icon]
-        | {app: $app, icon: $icon, title: (.summary // ""),
-           body: (.body // "" | gsub("\\s+"; " "))})'
+        | (if $from | test("discordo") then "discord"
+           elif $from | test("iamb") then "matrix"
+           elif $from | test("aerc|thunderbird") then "mail"
+           elif $from | test("beeper") then "beeper"
+           else "" end) as $app
+        | {app: $app, title: (.summary // ""), body: (.body // "" | gsub("\\s+"; " "))})'
     ;;
 
 dnd)
@@ -56,12 +95,17 @@ dnd-status)
     ;;
 
 workspace)
-    name=$(walker --dmenu --inputonly --height 1 -p 'New name, or - to clear it') || exit 0
-    [ -n "$name" ] || exit 0
-    if [ "$name" = - ]; then
+    if visible; then exec "$sb" ctl hide >/dev/null; fi
+    "$sb" ctl show >/dev/null
+    exec "$sb" ctl run ext:workspace/rename >/dev/null
+    ;;
+
+workspace-name)
+    [ -n "${2:-}" ] || exit 0
+    if [ "$2" = - ]; then
         exec niri msg action unset-workspace-name
     fi
-    exec niri msg action set-workspace-name "$name"
+    exec niri msg action set-workspace-name "$2"
     ;;
 
 notes)
@@ -75,7 +119,7 @@ draw)
     ;;
 
 *)
-    echo 'usage: menu apps|clipboard|emoji|calc|power|power-button|notifications|dnd|dnd-status|wallpaper|workspace|notes|draw' >&2
+    echo 'usage: menu apps|clipboard|emoji|calc|power|power-button|notifications|dnd|dnd-status|workspace|notes|draw' >&2
     exit 2
     ;;
 esac

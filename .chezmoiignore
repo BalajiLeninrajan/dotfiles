@@ -36,6 +36,8 @@ Library
 .config/ardia
 .config/ardia-userscripts
 .config/elephant
+.config/switchblade
+.local/bin/switchblade
 .config/walker
 .config/mako
 .config/swappy
@@ -92,6 +94,8 @@ Library
 .config/ardia
 .config/ardia-userscripts
 .config/elephant
+.config/switchblade
+.local/bin/switchblade
 .config/walker
 .config/mako
 .config/swappy

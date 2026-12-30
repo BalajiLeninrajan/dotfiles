@@ -1,0 +1,14 @@
+schema = 1
+slug = "workspace"
+title = "Workspace"
+icon = "macwindow"
+
+[capabilities]
+exec = true
+
+[[commands]]
+name = "rename"
+title = "Rename Workspace"
+arg = "New name, or - to clear it"
+mode = "silent"
+argv = ["{{ .chezmoi.homeDir }}/.local/bin/menu", "workspace-name", "{arg}"]

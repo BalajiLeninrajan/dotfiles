@@ -1,0 +1,38 @@
+# `menu power` opens Switchblade on "power menu", which lists these in order.
+schema = 1
+slug = "power"
+title = "Power Menu"
+icon = "lock.fill"
+
+[capabilities]
+exec = true
+
+[[commands]]
+name = "lock"
+title = "Lock"
+mode = "silent"
+argv = ["{{ .chezmoi.homeDir }}/.local/bin/lock"]
+
+[[commands]]
+name = "suspend"
+title = "Suspend"
+mode = "silent"
+argv = ["/usr/bin/systemctl", "suspend"]
+
+[[commands]]
+name = "logout"
+title = "Log Out"
+mode = "silent"
+argv = ["/usr/bin/niri", "msg", "action", "quit", "--skip-confirmation"]
+
+[[commands]]
+name = "reboot"
+title = "Restart"
+mode = "silent"
+argv = ["/usr/bin/systemctl", "reboot"]
+
+[[commands]]
+name = "poweroff"
+title = "Shut Down"
+mode = "silent"
+argv = ["/usr/bin/systemctl", "poweroff"]

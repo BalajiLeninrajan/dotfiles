@@ -1,0 +1,14 @@
+[Unit]
+Description=Switchblade, kept running so menus open at once
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+# --resident keeps the control socket open while hidden, which `menu` needs.
+ExecStart=%h/.local/bin/switchblade --background --resident
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=niri.service

@@ -15,7 +15,6 @@ binds {
     Mod+Shift+Comma hotkey-overlay-title="Settings" { spawn "env" "XDG_CURRENT_DESKTOP=GNOME" "gnome-control-center"; }
     Mod+Shift+N hotkey-overlay-title="Notepad" { spawn-sh "~/.local/bin/menu notes"; }
     Mod+V hotkey-overlay-title="Clipboard History" { spawn-sh "~/.local/bin/menu clipboard"; }
-    Mod+Y hotkey-overlay-title="Browse Wallpapers" { spawn-sh "~/.local/bin/menu wallpaper"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/.local/bin/osd volume 3%-"; }
     XF86AudioMicMute allow-when-locked=true { spawn-sh "~/.local/bin/osd mic"; }
     XF86AudioMute allow-when-locked=true { spawn-sh "~/.local/bin/osd mute"; }
